@@ -219,6 +219,9 @@ L.on_frame(function(n)
       ok, held = hit, 0
     end
     held = held + 1
-    if S and ok and held == (S.hold or 60) then L.stop() end
+    if S and ok and held == (S.hold or 60) then
+      L.dump_ppu("scene")     -- video memory for tools/debug/picture_check.py
+      L.stop()
+    end
   end
 end)

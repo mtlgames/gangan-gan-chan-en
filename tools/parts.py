@@ -30,7 +30,8 @@ class Part(NamedTuple):
 PARTS = {
     "logo_sheet": Part(0x8D8000, 0x2000),
     "logo_map": Part(0x8DBD20, 0x400),              # one byte a tile
-    "backdrop_sheet": Part(0x8E8000, 0x5000),
+    "tagline_map": Part(0x8DC120, 0x80),            # two tile rows of the title map
+    "backdrop_sheet":Part(0x8E8000, 0x5000),
     "backdrop_map": Part(0x8EE600, 0x800),
     "hint_0": Part(0x8CC130, 0xF00, "hints"),
     "hint_1": Part(0x8CC869, 0xF00, "hints"),

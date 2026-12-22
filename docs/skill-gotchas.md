@@ -18,5 +18,11 @@
 - pipeline.md: an identity build that keeps the original bytes of unedited blocks doesn't test the packer or the pointer
   writer. A second build that repacks and moves every block and blanks the old copies, compared shot by shot with the
   original, does (`tools/moved_check.py` here, 13 s).
+- graphics.md: extract graphics text as the screen shows it, not as a sheet: an indexed PNG with value = palette x 16 +
+  colour holds tile and palette of every cell. Re-encoding every cell and comparing video memory proves the way back
+  before anything is drawn (`tools/pictures.py`, `tools/debug/picture_check.py` here).
+- graphics.md: list the sheet tiles no known map shows. That turned up a second map (the title tagline) recon had missed.
+- emulator-qa.md: `L.dump_ppu` right before `L.stop()` in the warp script gives video memory for every scene in the same
+  run; dumping from the saved states afterwards took twice as long.
 - emulator-qa.md: a repacked block unpacks at another speed, so a scrolling scene can be a frame off from the original:
   compare such a window at rest, not by exact pixels while it moves.

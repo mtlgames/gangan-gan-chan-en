@@ -9,7 +9,7 @@ by sprites (`text.md` says how that was checked). Each row below is one redraw j
 | Id | Screen | Japanese | Tiles | Map | Seen |
 |---|---|---|---|---|---|
 | logo | Title; spinning logo at boot | ガンガンガンチャン | `$8D:8000`-`9FFF` -> VRAM `$4000` | `$8D:BD20` (32 wide, low bytes only) | yes |
-| tagline | Title, banner over the logo | スーパーコミカルアクションゲーム | in `$8D:8000`-`9FFF` | same map | yes |
+| tagline | Title, banner over the logo | スーパーコミカルアクションゲーム | in `$8D:8000`-`9FFF` | `$8D:C120` (`$80`, two rows) | yes |
 | logo-bg | Hint and area cards, scrolling backdrop | ガンガンガンチャン, small and slanted | `$8E:8000` on -> VRAM `$0800` | `$8E:E600`, BG2 | yes |
 | hint-0 | Card, area 0 (city) | カゲは ニンポー / コノハガクレで / 消えるから / 気をつけて！ | LZ `$8C:C130` | built in code | yes |
 | hint-1 | Card, area 1 (Hawaii) | ハイビーが / 怒りだしたら / ポヨヨンを / ぶつけてくるわ | LZ `$8C:C869` | same | yes |
@@ -18,7 +18,7 @@ by sprites (`text.md` says how that was checked). Each row below is one redraw j
 | pw-card | Card, password reminder, above 4 slots | パスワードだよ！ | LZ `$8C:DB44` | same | yes |
 | area | 2 Players, area select | どこで遊ぶの？ / (d-pad) で選んで / スタート・ボタン / を押してね！ | LZ `$8C:DE3E` | same | yes |
 | pw-help | Password entry | (left/right) でカーソル移動 / (up/down) でぽよよん選択 / スタート・ボタン / で決定だよっ！ | `$8C:8000`-`9FFF` -> VRAM `$1000` | `$85:CC80` (`$2000`), BG2 | yes |
-| pw-wrong | Password entry, wrong code | まちがってるよー♥ | same sheet | same map, other page (`$85:E140`) | yes |
+| pw-wrong | Password entry, wrong code | まちがってるよー♥ | same sheet | same map, page 2 (`$85:D940`; page 3 is the symbols message) | yes |
 | pause | Pause list (Start in a stage) | five lines, below | 2bpp `$8C:AE10`-`B60F` -> VRAM `$3600` (tiles `$C0`-`$13F`) | `$8C:B630` (`$600`) -> `$3D00`, BG3 | yes |
 | howto | Attract mode, how to play | list below | LZ `$98:98C0` (stage records 24, 31) | LZ `$97:E90A` | yes |
 | bubble | End of loop 1, after the credits | ２周目も / ガンバってね！ | `$9B:8000`-`BFFF` -> VRAM `$0000` | `$9B:B700` -> `$4000` | yes |
@@ -36,6 +36,24 @@ the table at `$82:9F20` places them: blank rows before the line, offset of the l
 
 **story** (one fade per group): こうして | 無事 / カオルちゃんを / 助けだし | ツータンたちの / 野望を / うちくだいた / ガンちゃんは |
 ふたたび | もとの / ヌイグルミに / もどるのでした | めでたし / めでたし.
+
+## Pictures: how a redraw goes in
+
+`python -X utf8 tools/extract.py --boxes` writes each area above as an indexed PNG in the game's colours (`work/gfx/`, 17
+pictures; howto and password are two each). `script/lines.tsv` lists the Japanese lines with their boxes. The English
+copy goes to `gfx/<picture>.png` and the build puts it in. Rules, all enforced by `tools/pictures.py`:
+
+- One palette per 8x8 cell; pixel value = palette x 16 + colour (x 4 on the pause list). Same picture size.
+- The cards and `secret` have one tile per cell: anything can be drawn in them.
+- The other pictures share tiles between cells. A changed cell only gets tiles that no unchanged cell of any map on that
+  sheet uses, so redraw all four backdrop logos at once, and both password pictures too if tiles run short.
+- The how-to panel is stored 8 times in its map; all copies change together. Lit steps are a palette change in the game.
+- The logo's map holds only low bytes: no flipped tiles, always palette 2 (the title code adds it).
+- `$87:C800` (14 rows) draws the finale's bed and END from the story sheet: those tiles are off limits.
+- Empty tiles at the end of a sheet are not used yet: nobody has checked that the game leaves them alone.
+
+**Verified** by `tests/test_extract.py` (roundtrip, coverage) and `tools/debug/picture_check.py` (every picture equals
+video memory, on the original and with all mapped pictures re-encoded).
 
 ## Already English, or left alone
 
