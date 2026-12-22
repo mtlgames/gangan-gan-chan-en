@@ -9,6 +9,8 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder. Read its
 - Rebuild:  `python -X utf8 tools/moved_check.py` after a change to `tools/parts.py` or `tools/lz.py` (all packed blocks moved, screens compared with the original; 15 s)
 - Extract:  `python -X utf8 tools/extract.py --boxes` -> `work/gfx/*.png` (originals) and `boxes/`. English copies go in `gfx/`; rules in `docs/re/graphics.md` §Pictures
 - Pictures: `python -X utf8 tools/debug/picture_check.py` after a change to `tools/canvas.py` or `tools/pictures.py` (compares with video memory; 70 s)
+- Letter:   `python -X utf8 tools/redraw.py` draws the English of `script/lines.tsv` into `gfx/*.png`; text widths: `tools/lettering.py STYLE TEXT`
+- Boxes:    `python -X utf8 tools/box_check.py` after a change to `docs/boxes.tsv`, `fonts/`, `tools/redraw.py` or `tools/lettering.py` (marker and stress ROMs, every box seen in the game; about 70 s)
 - Smoke:    `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/ganchan_en.sfc --out work/qa/smoke --route tools/routes/boot.txt --smoke`
 - Doctor:   `python -X utf8 tools/doctor_check.py` (phase-0 check: repo wiring, guard, build + smoke)
 - Scenes:   `python -X utf8 tools/debug/regen.py [SCENE ...]` -> state and proof shot in `work/states/` (list: `tools/debug/scenes.tsv`; all 89 take about 4 minutes, so run in the background). Frames of one scene: `tools/debug/explore.py SCENE:FRAMES:EVERY`. Never ask the user to play to a scene.
@@ -18,7 +20,7 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder. Read its
 ## Paths
 - Original ROM: `rom/Gangan Gan-chan (Japan).sfc` (LoROM + FastROM, 1 MiB, no SRAM, no copier header; gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`).
 - Emulator: this repo's own copy in `tools/mesen/` (MesenCE QA fork, release `qa-3`, https://github.com/mtlgames/MesenCE/releases/download/qa-3/Mesen_qa-3_Windows.zip; gitignored; settings in `tools/emu-config/`). Also `tools/asar/`, `tools/flips/`; versions in each `SOURCE.txt`. Savestates: `work/states/`. Proof shots: `work/qa/shots/`; `docs/screenshots/` holds only the 4 project-page images.
-- Text: `script/lines.tsv` (every Japanese line with its box; no strings, so no `tbl/`). English pictures: `gfx/`. Glossary: `glossary.md`. RE notes index: `docs/re/README.md` (all Japanese is drawn as tiles: survey in `docs/re/graphics.md`). Fonts and their licences: `docs/fonts.md`.
+- Text: `script/lines.tsv` (every Japanese line with its box; no strings, so no `tbl/`). Where its English goes: `docs/boxes.tsv`. English pictures: `gfx/`. Glossary: `glossary.md`. RE notes index: `docs/re/README.md` (all Japanese is drawn as tiles: survey in `docs/re/graphics.md`). Fonts and their licences: `docs/fonts.md`.
 
 ## Rulings
 - Edit source files (.py .lua .asm .tbl .json) only with the file-edit tool; scripts here read and analyse, never `.replace()` and write back.

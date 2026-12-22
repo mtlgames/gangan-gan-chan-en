@@ -15,10 +15,9 @@ import build  # noqa: E402
 import canvas  # noqa: E402
 import extract  # noqa: E402
 import parts  # noqa: E402
-from pictures import NEIGHBOURS, PICTURES, cells, decode, encode, tile_users  # noqa: E402
+from pictures import NEIGHBOURS, PICTURES, cells, decode, encode, maps_on, tile_users  # noqa: E402
 
 SHEETS = {p.sheet: p.bpp for p in PICTURES.values()}
-MAPPED = [n for n, p in PICTURES.items() if p.map]
 # Drawn areas (x, y, w, h) outside the lines, in pictures that hold text on an empty background.
 KEEP = {
     "pw_card": [(0, 41, 96, 23)],                               # password slots
@@ -34,7 +33,7 @@ ON_ART = {"logo", "tagline", "backdrop", "howto_steps", "howto_buttons", "bubble
 LEFTOVER = {
     "backdrop_sheet": (410, "photos and frames of the cards, placed by code"),
     "password_sheet": (1, "small square"),
-    "howto_sheet": (16, "panels and a key, placed by code"),
+    "howto_sheet": (14,"panels and a key, placed by code"),
     "bubble_sheet": (33, "pieces of the girl"),
     "story_sheet": (1, "stray strokes"),
     "secret_sprites": (12, "three password slots, sprites"),
@@ -89,7 +88,7 @@ def redraw_all_maps(rom, part_set):
     out = {}
     for sheet, bpp in SHEETS.items():
         tiles = canvas.decode_sheet(part_set[sheet], bpp)
-        for (m, base, size) in {(p.map, p.base, p.entry) for p in PICTURES.values() if p.sheet == sheet and p.map}:
+        for (m, base, size) in maps_on(sheet):
             data = part_set[m]
             for at in range(0, len(data), size):
                 e = canvas.Entry.unpack(int.from_bytes(data[at:at + size], "little"))
@@ -123,7 +122,7 @@ def test_an_edit_changes_only_its_picture(rom, original, lines, name):
     for other in PICTURES:
         if other != name:
             assert decode(new, other) == decode(original, other), other
-    ours = {(PICTURES[name].map, p) for c in cells(original, PICTURES[name]) for p in c.where}
+    ours = {place for c in cells(original, PICTURES[name]) for place in c.where}
     before, after = redraw_all_maps(rom, original), redraw_all_maps(rom, new)
     assert {k for k in before if before[k] != after[k]} <= ours
 
@@ -160,7 +159,7 @@ def test_every_survey_row_has_pictures_and_lines(survey, lines):
 
 def test_every_part_is_in_a_picture():
     placing = {"story_lines", "secret_oam"}         # where the lines go, not what they look like
-    assert {p.sheet for p in PICTURES.values()} | {PICTURES[n].map for n in MAPPED} | placing == set(parts.PARTS)
+    assert {p.sheet for p in PICTURES.values()} | {m for s in SHEETS for m, _, _ in maps_on(s)} | placing == set(parts.PARTS)
 
 
 def test_lines_say_what_the_survey_says(lines):

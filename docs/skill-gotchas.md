@@ -24,5 +24,15 @@
 - graphics.md: list the sheet tiles no known map shows. That turned up a second map (the title tagline) recon had missed.
 - emulator-qa.md: `L.dump_ppu` right before `L.stop()` in the warp script gives video memory for every scene in the same
   run; dumping from the saved states afterwards took twice as long.
+- pipeline.md: with text drawn as tiles, the marker build is a generator plus a table of boxes, and the gate can be
+  automatic: compare video memory cell by cell with the marker picture, then find the letters' pixels on the screenshot in
+  one colour (`tools/box_check.py` here). 100% found = no frame, sprite or screen edge covers a letter.
+- graphics.md: a stage can have a second map that the game copies cells or blocks from while it runs. A redraw that frees
+  tiles must change that one too: here one stray tile showed only in the last scene of the how-to demo. Check a picture in
+  its last state as well as its first, and look at other records that share the tile sheet before calling a tile free.
+- graphics.md: marker texts that all begin "[pause." share tiles, so they don't stress the tile budget; a second ROM with
+  different text to the full width does.
+- graphics.md: X.org misc-fixed (6x13, 6x13B, 5x7; public domain) trimmed to proportional widths suits the thin 12 px
+  lettering of SNES cards; its bold m, w, M, W need redrawing wider.
 - emulator-qa.md: a repacked block unpacks at another speed, so a scrolling scene can be a frame off from the original:
   compare such a window at rest, not by exact pixels while it moves.

@@ -42,6 +42,7 @@ PLACES = {
     "howto_buttons": ("howto", 1, 0x0000, 0, 0),
     "bubble": ("bubble", 1, 0x0000, 0, 0),
 }
+ALSO = [("howto_steps", "howto_clear"), ("howto_buttons", "howto_clear")]      # the game changes map cells in between
 STORY = [f"story_{i}" for i in range(1, 7)]
 
 
@@ -86,13 +87,14 @@ def picture_cells(pixels, bpp):
 
 def redrawable(rom, original, sheet):
     """Tiles encode() may overwrite if every picture on the sheet is redrawn."""
-    ours = {(p.map, at) for p in pictures.PICTURES.values() if p.sheet == sheet and p.map
-            for c in pictures.cells(original, p) for at in c.where}
-    return {t for t, who in pictures.tile_users(rom, original, sheet).items() if who <= ours}
+    ours = {place for p in pictures.PICTURES.values() if p.sheet == sheet for c in pictures.cells(original, p) for place in c.where}
+    return {t for t, who in pictures.tile_users(rom, original, sheet).items() if who <= ours} | set(pictures.SPARE.get(sheet, ()))
 
 
-def check_mapped(rom, original, want, dumps):
-    for name, (scene, layer, sheet_word, ox, oy) in PLACES.items():
+def check_mapped(rom, original, want, dumps, places=PLACES):
+    everywhere = [(name, place) for name, place in places.items()]
+    everywhere += [(name, (scene, *places[name][1:])) for name, scene in ALSO if name in places]
+    for name, (scene, layer, sheet_word, ox, oy) in everywhere:
         pic, dump = pictures.PICTURES[name], dumps[scene]
         x0, y0 = (pic.crop[0] + ox, pic.crop[1] + oy) if pic.map else (ox, oy)
         bad = [(x, y) for x, y, cell in picture_cells(want[name], pic.bpp) if dump.cell(layer, x0 + x, y0 + y) != cell]
@@ -143,7 +145,7 @@ def main():
     redone = ROOT / "build" / "redone.sfc"
     redone.parent.mkdir(exist_ok=True)
     redone.write_bytes(parts.repack(rom, original | new))
-    scenes = sorted({p[0] for p in PLACES.values()} | set(STORY) | {"finale_end"})
+    scenes = sorted({p[0] for p in PLACES.values()} | {s for _, s in ALSO} | set(STORY) | {"finale_end"})
 
     def run(job):
         """-> (exit code, report) for one ROM"""

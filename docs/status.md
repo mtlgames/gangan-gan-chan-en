@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 5. Engine spike and marker build (not started). Last build: byte-identical to the original ROM, smoke ok (2026-12-23).
+- **Phase:** 6. Translate (not started). Last build: byte-identical to the original ROM, as no line has English yet (2026-12-23).
 - **Done:**
   - Phase 0, setup (2026-12-23). Check: `tools/doctor_check.py`.
   - Phase 1, recon (2026-12-23): notes in `docs/re/` (start with `graphics.md`). Check: `tools/check.py`, which tests
@@ -19,18 +19,25 @@ Updated at the end of every session. Keep it to what the next session needs; his
     and 63 Japanese lines with their boxes in `script/lines.tsv`; English pictures in `gfx/` go into the build. Rules for
     a redraw: `docs/re/graphics.md` §Pictures. Check: `tests/test_extract.py` (PNGs back to the original ROM, every
     survey row, part and tile accounted for). In the emulator: `tools/debug/picture_check.py`.
+  - Phase 5, lettering and marker build (2026-12-23): four free fonts (`docs/fonts.md`), `tools/lettering.py` (text to
+    pixels), `tools/redraw.py` (the `en` column of `script/lines.tsv` into the pictures) and 45 measured boxes in
+    `docs/boxes.tsv`. Check: `tools/box_check.py`: every line shows its id in the running game, no letter covered, and a
+    stress ROM with every glyph and a crowded pause list. The pause sheet can now grow; the how-to stage's second map is
+    handled (`docs/re/graphics.md`).
 - **What recon changes for the plan:** the game has no text strings and no Japanese font. All Japanese is pre-drawn
   tiles, 16 redraw jobs, so:
   - no string viewer: `tools/debug/survey_scenes.tsv` maps each redraw job to the scenes that show it;
-  - phase 4 extracts tile sheets and maps (plus a table of the Japanese lines), not a script;
-  - phase 5 needs no VWF or text engine: the spike is one redrawn card through the build, and "boxes" are the redraw areas;
   - phase 6 is a short line list to translate and 16 drawings; the credits are already English.
-- **Next:** phase 5: an open-licence pixel font (`fonts/`, `docs/fonts.md`), a generator that draws a line of
-  `script/lines.tsv` into a picture (`gfx/<picture>.png`), and one English card seen in the game. Then the marker build:
-  every line replaced by its id, a shot of each picture, and the room measured per picture (`docs/boxes.tsv`: pixels, and
-  tiles for the mapped ones; `encode()` says how many it has). Tight spots to try early: tagline and logo (shared tiles),
-  pause list (2bpp, 128 tiles for everything), how-to buttons (65 px wide), secret (64 x 16 sprites). More room if needed:
-  the empty tiles at the end of the password and how-to sheets, once shown to stay unused.
+- **Next:** phase 6. Research names first (Kaoru, Gan-chan, Tsutan, Kage, Hyby, Sheishei, Poyoyon; box art and the
+  official spelling for the logo, D5), fill `glossary.md`, then the `en` column (rules: top of `tools/redraw.py`), run
+  `tools/redraw.py` and look at the result in the game. It needs `tools/batches.py` for the phase check. 63 lines are one
+  batch: no parallel translators, but do run the reviewer. To decide or draw:
+  - tagline: "SUPER COMICAL ACTION GAME" is 161 px in the bold font, the pill has 144. Draw narrow capitals (5 px wide,
+    10 high, 2 px strokes, like the Japanese), which come to about 143;
+  - logo: `ARTS["logo"]` is a plain ringed version; make it livelier (slant, bounce, dots) like the original;
+  - backdrop: at most 73 different tiles; `encode()` says when it is too much;
+  - how-to buttons: "Gan-Gan Guard" is 87 px in bold, the box 75: it fits in the plain 6x13 font (75);
+  - pause line 5 has only 80 px; story lines share about 850 px (`docs/re/graphics.md` §Boxes).
 - **Emulator runs can queue** for minutes: the slots are shared with the other projects on this machine (10 at once).
   Start independent runs in parallel, put many shots or probes into one run, and never wrap `emu.py` in `timeout`.
 - **Open bugs:** none.

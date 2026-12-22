@@ -1,9 +1,12 @@
 # Fonts
 
 Every font or glyph sheet the build reads ends up inside the released patch, so its licence must allow that. One row
-per file; a font with no known licence doesn't go into a release.
+per file; a font with no known licence doesn't go into a release. Which text uses which font: `STYLES` and `ARTS` in
+`tools/lettering.py`.
 
 | File | Source (URL, version) | Licence | Redistributable in a patch | Used for | Changes made |
 |---|---|---|---|---|---|
-| <fonts/vwf_8px.png> | <drawn for this project> | <MIT, same as repo> | yes | <dialogue VWF> | <-> |
-| <fonts/Title.ttf> | <url, v1.2> | <OFL 1.1> | <yes, as rendered glyphs> | <typeset.py title cards> | <-> |
+| `fonts/6x13.bdf` | X.org misc-fixed: https://www.cl.cam.ac.uk/~mgk25/ucs-fonts.html (2026-12-23) | public domain (stated in the file) | yes | cards, password help, how-to steps, story | cut to ASCII, é, …, →, ♥ |
+| `fonts/6x13B.bdf` | same | public domain | yes | pause list, how-to buttons, speech bubble, tagline | same cut; ♥ added, M W m w redrawn wider |
+| `fonts/5x7.bdf` | same | public domain | yes | the secret password's line | same cut |
+| `fonts/LilitaOne-Regular.ttf` | Lilita One: https://github.com/google/fonts/tree/main/ofl/lilitaone (2026-12-22) | OFL 1.1 (`fonts/LilitaOne-OFL.txt`) | yes, as drawn pictures | logo, backdrop logos, how-to "stage clear" | none |

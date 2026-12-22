@@ -4,8 +4,9 @@
 A picture is a crop of a screen as the game shows it, put together from a tile sheet and a tilemap (tools/parts.py), or
 from a sheet alone when code places the tiles in order. decode() gives its pixels (values: tools/canvas.py), encode()
 puts edited pixels back: cells that didn't change keep their bytes, changed cells of a mapped picture get tiles that no
-unchanged cell needs, so the map changes and the sheet keeps its size. Files: tools/extract.py.
+unchanged cell needs, then the SPARE ones. Only the pause sheet can get longer. Files: tools/extract.py.
 """
+from collections import Counter
 from typing import NamedTuple
 
 import canvas
@@ -24,6 +25,7 @@ class Picture(NamedTuple):
     bpp: int = 4
     entry: int = 2      # bytes per map cell; 1 = low byte only: no flips, always tile_pal
     copies: int = 1     # identical map pages, 0x1000 bytes apart
+    twin: str = ""      # second map with the same pages, except the last: that has 3x3 blocks the game stamps on the screen
     tile_pal: int = 0   # palette of a picture whose map has none
     pitch: int = 32     # tiles per row of the map, or of a sheet without one
     blank: int = -1     # map tile number of an empty tile outside the sheet
@@ -32,7 +34,7 @@ class Picture(NamedTuple):
 CARD = dict(crop=(0, 0, 12, 10), pitch=12, tile_pal=4)
 PASSWORD = dict(sheet="password_sheet", map="password_map", palettes={
     2: 0x8CA040, 3: 0x8CA060, 4: 0x8CA100, 5: 0x8CA080, 6: 0x8CA0A0, 7: 0x8CA0C0})
-HOWTO = dict(rows=("howto",), sheet="howto_sheet", map="howto_map", copies=8, palettes={
+HOWTO = dict(rows=("howto",), sheet="howto_sheet", map="howto_map", copies=8, twin="howto_map2", palettes={
     2: 0x97E8CA, 3: 0x97E76A, 4: 0x97E78A, 5: 0x97E7AA, 6: 0x97E7CA, 7: 0x97E7EA})
 
 PICTURES = {
@@ -57,9 +59,20 @@ PICTURES = {
     "secret": Picture(("secret",), "secret_sprites", (6, 0, 8, 2), {4: 0x84A080}, pitch=16, tile_pal=4),
 }
 
-# Other maps in the ROM that show tiles of a sheet: address, cells, base. Their tiles must stay.
+# Other maps in the ROM that show tiles of a sheet: address, cells, base, compressed? Their tiles must stay.
 NEIGHBOURS = {
-    "story_sheet": [(0x87C800, 14 * 32, 0)],        # finale: the bed picture and END
+    "story_sheet": [(0x87C800, 14 * 32, 0, False)],     # finale: the bed picture and END
+    "howto_sheet": [(0x99B784, 0x4000, 0, True)],       # the Endless stage
+}
+
+
+# Tiles no screen shows, for pictures that need more room than the Japanese gave back: empty tiles inside a sheet, or video
+# memory behind a sheet that can grow (parts.Part.most). Checked on dumps of all 89 scenes: docs/re/graphics.md.
+SPARE = {
+    "password_sheet": range(208, 256),
+    "bubble_sheet": range(429, 440),
+    "story_sheet": range(376, 384),
+    "pause_sheet": range(128, 192),
 }
 
 
@@ -68,26 +81,43 @@ class Cell(NamedTuple):
     y: int
     tile: int           # in the sheet; may be out of range (blank cells that use another sheet's tile)
     entry: Entry
-    where: tuple        # map offsets, one per copy; () without a map
+    where: tuple        # (map, offset in it), one per copy; () without a map
+
+
+def stamped(parts, pic):
+    """{map word: its places in the twin's last page}, for words that stand for one cell of the panel only."""
+    if not pic.twin:
+        return {}
+    page = parts[pic.map][:0x1000]
+    count = Counter(page[i:i + 2] for i in range(0, 0x1000, 2))
+    places = {}
+    for at in range((pic.copies - 1) * 0x1000, pic.copies * 0x1000, 2):
+        word = bytes(parts[pic.twin][at:at + 2])
+        if count[word] == 1:
+            places[word] = places.get(word, ()) + ((pic.twin, at),)
+    return places
 
 
 def cells(parts, pic):
     x0, y0, w, h = pic.crop
-    out = []
+    out, stamps = [], stamped(parts, pic)
     for y in range(h):
         for x in range(w):
             index = (y0 + y) * pic.pitch + x0 + x
             if not pic.map:
                 out.append(Cell(x, y, index, Entry(index, pic.tile_pal), ()))
                 continue
-            where = tuple(pic.at + 0x1000 * c + index * pic.entry for c in range(pic.copies))
-            words = {bytes(parts[pic.map][p:p + pic.entry]) for p in where}
+            pages = [(m, pic.at + 0x1000 * c) for m, n in ((pic.map, pic.copies), (pic.twin, pic.copies - 1)) if m
+                     for c in range(n)]
+            where = tuple((m, page + index * pic.entry) for m, page in pages)
+            words = {bytes(parts[m][p:p + pic.entry]) for m, p in where}
             if len(words) != 1:
-                raise ValueError(f"{pic.map}: the copies differ at {where[0]:X}")
-            entry = Entry.unpack(int.from_bytes(words.pop(), "little"))
+                raise ValueError(f"{pic.map}: the copies differ at {where[0][1]:X}")
+            word = words.pop()
+            entry = Entry.unpack(int.from_bytes(word, "little"))
             if pic.entry == 1:
                 entry.pal = pic.tile_pal
-            out.append(Cell(x, y, entry.tile - pic.base, entry, where))
+            out.append(Cell(x, y, entry.tile - pic.base, entry, where + stamps.get(word, ())))
     return out
 
 
@@ -106,18 +136,24 @@ def decode(parts, name):
     return pixels
 
 
+def maps_on(sheet):
+    """{(map part, first tile's map entry, bytes per cell)}"""
+    return {(m, p.base, p.entry) for p in PICTURES.values() if p.sheet == sheet for m in (p.map, p.twin) if m}
+
+
 def tile_users(rom, parts, sheet):
     """{tile: set of places that show it}: every cell of every map on this sheet, not only the pictures' crops."""
     users = {}
-    for map_name, base, size in {(p.map, p.base, p.entry) for p in PICTURES.values() if p.sheet == sheet and p.map}:
+    for map_name, base, size in maps_on(sheet):
         data = parts[map_name]
         for at in range(0, len(data), size):
             tile = Entry.unpack(int.from_bytes(data[at:at + size], "little")).tile - base
             users.setdefault(tile, set()).add((map_name, at))
-    for addr, count, base in NEIGHBOURS.get(sheet, []):
-        for at in range(count):
-            p = lz.offset(addr) + at * 2
-            users.setdefault((rom[p] | rom[p + 1] << 8 & 0x300) - base, set()).add((addr, at))
+    for addr, count, base, packed in NEIGHBOURS.get(sheet, []):
+        at = lz.offset(addr)
+        data = lz.decompress(rom, addr, count * 2)[0] if packed else rom[at:at + count * 2]
+        for i in range(count):
+            users.setdefault((data[i * 2] | data[i * 2 + 1] << 8 & 0x300) - base, set()).add((addr, i))
     return users
 
 
@@ -128,7 +164,7 @@ def encode(rom, parts, edits, everything=False):
         names = [n for n in edits if PICTURES[n].sheet == sheet]
         bpp = PICTURES[names[0]].bpp
         tiles = canvas.decode_sheet(parts[sheet], bpp)
-        maps = {PICTURES[n].map: bytearray(parts[PICTURES[n].map]) for n in names if PICTURES[n].map}
+        maps = {m: bytearray(parts[m]) for n in names for m in (PICTURES[n].map, PICTURES[n].twin) if m}
         todo = []       # (picture, cell, palette, tile pixels)
         for name in names:
             pic, old, new = PICTURES[name], decode(parts, name), edits[name]
@@ -152,13 +188,14 @@ def encode(rom, parts, edits, everything=False):
                 else:
                     tiles[c.tile] = tile
 
-        redone = {(pic.map, p) for pic, c, _, _ in todo for p in c.where}
+        redone = {place for _, c, _, _ in todo for place in c.where}
         users = tile_users(rom, parts, sheet)
         free = sorted(t for t, who in users.items() if who <= redone and 0 <= t < len(tiles))
         known = {}      # tile pixels: (number, h, v), of tiles that stay
         for number, tile in enumerate(tiles):
             if number in users and number not in free:
                 known.setdefault(tile, (number, 0, 0))
+        free += [t for t in SPARE.get(sheet, ()) if t not in users and (t >= len(tiles) or tiles[t] == EMPTY)]
         blank = PICTURES[names[0]].blank
         if blank >= 0:
             known[EMPTY] = (blank - PICTURES[names[0]].base, 0, 0)
@@ -176,11 +213,12 @@ def encode(rom, parts, edits, everything=False):
                     known[tile] = (0, 0, 0)
                     continue
                 number, h, v = free.pop(0), 0, 0
+                tiles += [EMPTY] * (number + 1 - len(tiles))
                 tiles[number] = tile
                 known[tile] = (number, 0, 0)
             word = Entry(number + pic.base, pal if pic.entry == 2 else 0, c.entry.prio, h, v).pack()
-            for p in c.where:
-                maps[pic.map][p:p + pic.entry] = word.to_bytes(2, "little")[:pic.entry]
+            for m, p in c.where:
+                maps[m][p:p + pic.entry] = word.to_bytes(2, "little")[:pic.entry]
         if short:
             raise ValueError(f"{', '.join(names)}: needs {budget + short} different tiles, {sheet} has room for {budget}")
         out[sheet] = canvas.encode_sheet(tiles, bpp)

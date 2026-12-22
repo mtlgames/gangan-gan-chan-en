@@ -48,9 +48,28 @@ copy goes to `gfx/<picture>.png` and the build puts it in. Rules, all enforced b
 - The other pictures share tiles between cells. A changed cell only gets tiles that no unchanged cell of any map on that
   sheet uses, so redraw all four backdrop logos at once, and both password pictures too if tiles run short.
 - The how-to panel is stored 8 times in its map; all copies change together. Lit steps are a palette change in the game.
+- The how-to stage has a second map, `$97:F0B6` (stage record 24, entry 3): 7 more copies, and in its last page 3x3 blocks
+  that the game stamps on the panel when a step is done. `encode()` changes both, or a stamp shows a stray tile.
+- The Endless stage (record 31) shows the how-to sheet through its own map `$99:B784`. Its tiles stay.
 - The logo's map holds only low bytes: no flipped tiles, always palette 2 (the title code adds it).
 - `$87:C800` (14 rows) draws the finale's bed and END from the story sheet: those tiles are off limits.
-- Empty tiles at the end of a sheet are not used yet: nobody has checked that the game leaves them alone.
+- Extra room (`SPARE` in `tools/pictures.py`): empty tiles at the end of the password (48), bubble (11) and story (8)
+  sheets, and 64 more tiles for the pause list. **Verified** on video memory of all 89 scenes: no visible layer shows them.
+  The pause sheet then grows from `$800` to at most `$C00` bytes, moves to the second MiB, and its upload record
+  `$82:CEA7` is changed. VRAM `$3A00`-`$3BFF` holds leftovers of the boot screens; the credits load their own tiles there.
+- The backdrop's four logos are one 14 x 14 cell drawing (73 tiles) stamped at cells 1,0 / 17,6 / 0,17 / 16,23 in
+  palettes 2, 3, 3, 2.
+
+## Boxes: how much English fits
+
+`docs/boxes.tsv` has every box: the lines it covers, pixels, line pitch, lettering style, and a scene that shows it.
+`tools/redraw.py` letters it, `tools/box_check.py` proves it in the game. What to know when writing English:
+
+- Hint cards: 96 px, about 17 letters a line, 5 lines (6 at pitch 13). Widths: `python -X utf8 tools/lettering.py STYLE TEXT`.
+- Story: any line can be 240 px, but all 13 share one sheet: about 107 cells (850 px) together. A line may stay empty,
+  and `story_lines` (`$82:9F20`) says which lines each screen shows, so text can move between them.
+- Pause list: 144 px, the last line 80. How-to buttons: 72 and 75 px, with the small arrow painted over.
+- Tagline: the pill was widened from 136 to 158 px; its text has 144.
 
 **Verified** by `tests/test_extract.py` (roundtrip, coverage) and `tools/debug/picture_check.py` (every picture equals
 video memory, on the original and with all mapped pictures re-encoded).
