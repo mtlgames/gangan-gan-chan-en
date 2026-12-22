@@ -1,0 +1,8 @@
+# Cold boot: logo, title, 1 Player, New Game, stage intro card, first stage.
+500 -
+6 start
+120 -
+6 start
+240 -
+6 start
+360 -
