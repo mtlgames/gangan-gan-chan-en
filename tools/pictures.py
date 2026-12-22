@@ -69,6 +69,7 @@ NEIGHBOURS = {
 # Tiles no screen shows, for pictures that need more room than the Japanese gave back: empty tiles inside a sheet, or video
 # memory behind a sheet that can grow (parts.Part.most). Checked on dumps of all 89 scenes: docs/re/graphics.md.
 SPARE = {
+    "logo_sheet": range(219, 224),
     "password_sheet": range(208, 256),
     "bubble_sheet": range(429, 440),
     "story_sheet": range(376, 384),

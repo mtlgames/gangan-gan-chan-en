@@ -36,3 +36,9 @@
   lettering of SNES cards; its bold m, w, M, W need redrawing wider.
 - emulator-qa.md: a repacked block unpacks at another speed, so a scrolling scene can be a frame off from the original:
   compare such a window at rest, not by exact pixels while it moves.
+- translation.md: `batches.py pairs` lists lines by id and drops the note, so a reviewer called an ending "scrambled" whose
+  lines are shown in another order. Give reviewers the lines in display order with a "where" note (`tools/review.py`).
+- translation.md: no-subagent reviews: one script that builds the prompt (brief, glossary, lines) and records the verdict
+  with `qa_gate.py verdict` makes a re-review after each fix cheap.
+- platform-snes.md: Super Famicom booklet scans often name every enemy; the game itself may spell a name in Latin letters
+  (here GANCHANS on the Option screen). Look there before romanising.

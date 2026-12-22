@@ -83,7 +83,29 @@ def load_edits(rom, folder=GFX):
     for f in files:
         with Image.open(f) as image:
             edits[f.stem] = from_image(image, f.stem)
-    return pictures.encode(rom, parts.unpack(rom), edits)
+    original = parts.unpack(rom)
+    out = pictures.encode(rom, original, edits)
+    if out.get("story_map", original["story_map"]) != original["story_map"]:
+        out["story_lines"] = story_table()
+    return out
+
+
+# The ending in English: (tile row in the game's 64-row text page, line of the story picture). The six screens show rows
+# 4-5, 11-18, 21-31, 36-37, 43-50 and 54-58. The Japanese shows its last line (12) twice; the English has two lines
+# there, and line 6 of the third screen moved for it. 2 and 3, 4 and 5 changed places for the English word order.
+STORY_ROWS = [(4, 0), (11, 1), (14, 3), (17, 2), (22, 5), (25, 4), (28, 7), (36, 8), (43, 9), (46, 10), (49, 11),
+              (54, 6), (57, 12)]
+
+
+def story_table():
+    """STORY_ROWS as the game's list: blank rows before each line, offset of the line in story_map; FF ends."""
+    out, row = bytearray(), 0
+    for at, line in STORY_ROWS:
+        if at <= row:
+            raise ValueError(f"story row {at}: the game needs a blank row before every line")
+        out += bytes([at - row]) + (line * 0x80).to_bytes(2, "little")
+        row = at + 2
+    return bytes(out).ljust(parts.PARTS["story_lines"].size, b"\xFF")
 
 
 def boxes(image, lines, zoom=4):

@@ -13,13 +13,13 @@ helps most.
 
 | Part | Status |
 |---|---|
-| <Dialogue / story> | <Translated> |
-| <Menus, items, skills, system messages> | <Translated> |
-| <Title screen, logos, graphics with text> | <Translated / Left in Japanese> |
-| <Name entry> | <Translated / Japanese kana only> |
-| <Songs, voiced lines, credits roll> | <Left in Japanese> |
+| Hints, passwords, ending | Translated |
+| How to play, pause list, area select | Translated |
+| Title banner | Translated |
+| Title logo, also behind the hint cards | Left in Japanese: it has no official English version |
+| Menus, results, credits | Already English in the original |
 
-Known issues: <none known / see [Issues](../../issues)>.
+Known issues: see [Issues](../../issues).
 
 ## What's here
 

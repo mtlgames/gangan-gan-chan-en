@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 6. Translate (not started). Last build: byte-identical to the original ROM, as no line has English yet (2026-12-23).
+- **Phase:** 7. Insert, fit, check (not started). Last build: `build/ganchan_en.sfc`, 2 MiB, all English in (2026-12-23).
 - **Done:**
   - Phase 0, setup (2026-12-23). Check: `tools/doctor_check.py`.
   - Phase 1, recon (2026-12-23): notes in `docs/re/` (start with `graphics.md`). Check: `tools/check.py`, which tests
@@ -24,22 +24,21 @@ Updated at the end of every session. Keep it to what the next session needs; his
     `docs/boxes.tsv`. Check: `tools/box_check.py`: every line shows its id in the running game, no letter covered, and a
     stress ROM with every glyph and a crowded pause list. The pause sheet can now grow; the how-to stage's second map is
     handled (`docs/re/graphics.md`).
+  - Phase 6, translate (2026-12-23): 57 lines in English, 15 pictures redrawn in `gfx/`; the logo (title and card backdrop,
+    6 lines, 2 pictures) stays Japanese (D10). Names: D11 and `glossary.md`. The ending's line order changed (D12). Check:
+    `tools/translate_check.py` (lint, both reviews passed on this text, pictures up to date and in the build). Reviews:
+    `tools/review.py batch story`; small findings and their rulings: `docs/polish.md`.
 - **What recon changes for the plan:** the game has no text strings and no Japanese font. All Japanese is pre-drawn
-  tiles, 16 redraw jobs, so:
-  - no string viewer: `tools/debug/survey_scenes.tsv` maps each redraw job to the scenes that show it;
-  - phase 6 is a short line list to translate and 16 drawings; the credits are already English.
-- **Next:** phase 6. Research names first (Kaoru, Gan-chan, Tsutan, Kage, Hyby, Sheishei, Poyoyon; box art and the
-  official spelling for the logo, D5), fill `glossary.md`, then the `en` column (rules: top of `tools/redraw.py`), run
-  `tools/redraw.py` and look at the result in the game. It needs `tools/batches.py` for the phase check. 63 lines are one
-  batch: no parallel translators, but do run the reviewer. To decide or draw:
-  - tagline: "SUPER COMICAL ACTION GAME" is 161 px in the bold font, the pill has 144. Draw narrow capitals (5 px wide,
-    10 high, 2 px strokes, like the Japanese), which come to about 143;
-  - logo: `ARTS["logo"]` is a plain ringed version; make it livelier (slant, bounce, dots) like the original;
-  - backdrop: at most 73 different tiles; `encode()` says when it is too much;
-  - how-to buttons: "Gan-Gan Guard" is 87 px in bold, the box 75: it fits in the plain 6x13 font (75);
-  - pause line 5 has only 80 px; story lines share about 850 px (`docs/re/graphics.md` §Boxes).
+  tiles, 16 redraw jobs, so there is no string viewer: `tools/debug/survey_scenes.tsv` maps each redraw job to the scenes
+  that show it.
+- **Next:** phase 7. The pictures already go in through `build.py`, and `docs/polish.md` is ticked. Missing: `romdiff.py`
+  over the allowed ranges (parts in place, header, the moved blocks in the second MiB) in `tools/check.py`, which then is
+  the phase check. Phase 8 then tours every scene of the English build; phase 6 only looked at the scenes
+  with text, not at the stages.
+- **Tight spots when a line changes:** the story sheet is full (213 of 213 tiles), the tagline too (144 px);
+  `tools/redraw.py` and `build.py` say what doesn't fit.
 - **Emulator runs can queue** for minutes: the slots are shared with the other projects on this machine (10 at once).
   Start independent runs in parallel, put many shots or probes into one run, and never wrap `emu.py` in `timeout`.
 - **Open bugs:** none.
-- **Waiting on the user:** nothing blocking. For phase 6, D5 keeps the Japanese logo only if there is no official
-  English version: an auction listing spells it "GANGAN GANCHAN" in Latin letters, so check the box art first.
+- **Waiting on the user:** nothing blocking. Good to know: the logo stays Japanese by D5, as no official English version
+  turned up (D10 says where was looked and how to switch to an English one).

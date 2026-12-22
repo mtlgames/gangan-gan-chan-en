@@ -42,7 +42,8 @@ PLACES = {
     "howto_buttons": ("howto", 1, 0x0000, 0, 0),
     "bubble": ("bubble", 1, 0x0000, 0, 0),
 }
-ALSO = [("howto_steps", "howto_clear"), ("howto_buttons", "howto_clear")]      # the game changes map cells in between
+ALSO = [("howto_steps", "howto_clear"), ("howto_buttons", "howto_clear"),       # the game changes map cells in between
+        ("tagline", "title_newgame"), ("tagline", "title_other")]              # other menus over the same sheet
 STORY = [f"story_{i}" for i in range(1, 7)]
 
 

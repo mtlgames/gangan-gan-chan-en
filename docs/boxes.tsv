@@ -1,6 +1,7 @@
 # Every place where Japanese is drawn: its box, measured in the game (tools/box_check.py), and how English is lettered
 # in it (tools/redraw.py). x, y, w, h: pixels in the picture. fill: width of the marker text, empty = w. The first four
-# columns are for the skill's boxes.py; line_max is w in pixels.
+# columns are for the skill's boxes.py; line_max is w in pixels. story.4, .8 and .12 sit one pixel off centre: their
+# English needs four tiles less there, and the story sheet is full.
 # group	wrap	line_max	shot	note	lines	picture	scene	x	y	w	h	pitch	align	style	fill
 logo	px	240	work/qa/boxes/logo.png	drawn, not typeset; any shape inside the box	logo.1	logo	title	0	0	240	64	16	center	logo	-
 tagline	px	144	work/qa/boxes/tagline.png	the pill can be 158 px wide, its flat part 144	tagline.1	tagline	title	8	0	144	16	16	center	tagline	-
@@ -14,7 +15,7 @@ area.1	px	96	work/qa/boxes/area.1.png	question, above the d-pad	area.1	area	area
 area.2	px	56	work/qa/boxes/area.2.png	right of the d-pad	area.2	area	area_0	40	30	56	16	16	left	card	-
 area.3	px	96	work/qa/boxes/area.3.png	yellow	area.3	area	area_0	0	46	96	16	16	left	card_start	-
 area.4	px	96	work/qa/boxes/area.4.png	-	area.4	area	area_0	0	62	96	16	16	left	card	-
-pw-help.1	px	86	work/qa/boxes/pw-help.1.png	right of the d-pad (left, right)	pw-help.1	password_help	password	48	8	86	16	16	left	password	-
+pw-help.1	px	87	work/qa/boxes/pw-help.1.png	right of the d-pad (left, right)	pw-help.1	password_help	password	48	8	87	16	16	left	password	-
 pw-help.2	px	86	work/qa/boxes/pw-help.2.png	right of the d-pad (up, down)	pw-help.2	password_help	password	48	32	86	16	16	left	password	-
 pw-help.3	px	120	work/qa/boxes/pw-help.3.png	yellow	pw-help.3	password_help	password	8	56	120	16	16	left	password_start	-
 pw-help.4	px	120	work/qa/boxes/pw-help.4.png	-	pw-help.4	password_help	password	8	72	120	16	16	left	password	-
@@ -23,27 +24,27 @@ pause.1	px	144	work/qa/boxes/pause.1.png	after the arrow	pause.1	pause	pause	0	0
 pause.2	px	144	work/qa/boxes/pause.2.png	after the arrow	pause.2	pause	pause	0	24	144	16	16	left	pause	-
 pause.3	px	144	work/qa/boxes/pause.3.png	after the arrow	pause.3	pause	pause	0	48	144	16	16	left	pause	-
 pause.4	px	144	work/qa/boxes/pause.4.png	after the arrow	pause.4	pause	pause	0	72	144	16	16	left	pause	-
-pause.5	px	80	work/qa/boxes/pause.5.png	longer row of icons	pause.5	pause	pause	64	96	80	16	16	left	pause	-
+pause.5	px	81	work/qa/boxes/pause.5.png	longer row of icons	pause.5	pause	pause	63	96	81	16	16	left	pause	-
 howto.step1	px	108	work/qa/boxes/howto.step1.png	how-to panel 1	howto.1,howto.2	howto_steps	howto	8	27	108	32	16	left	step_1	-
 howto.step2	px	108	work/qa/boxes/howto.step2.png	how-to panel 2	howto.3	howto_steps	howto	8	88	108	16	16	left	step_2	-
 howto.step3a	px	72	work/qa/boxes/howto.step3a.png	left of the star plate	howto.4	howto_steps	howto	8	128	72	16	16	left	step_3	-
 howto.step3b	px	108	work/qa/boxes/howto.step3b.png	under the star plate	howto.5	howto_steps	howto	8	144	108	16	16	left	step_3	-
 howto.clear	px	100	work/qa/boxes/howto.clear.png	one colour per letter	howto.6	howto_steps	howto_clear	12	168	100	24	16	center	clear	-
-howto.button1	px	72	work/qa/boxes/howto.button1.png	after the button picture; the small arrow goes	howto.7	howto_buttons	howto	13	0	72	16	16	left	button	-
-howto.button2	px	75	work/qa/boxes/howto.button2.png	after the button picture; the small arrow goes	howto.8	howto_buttons	howto	13	18	75	16	16	left	button	-
-howto.button3	px	75	work/qa/boxes/howto.button3.png	after the button picture; the small arrow goes	howto.9	howto_buttons	howto	13	35	75	16	16	left	button	-
-bubble	px	88	work/qa/boxes/bubble.png	both lines in one speech bubble	bubble.1,bubble.2	bubble	bubble	16	16	88	40	24	center	bubble	-
+howto.button1	px	68	work/qa/boxes/howto.button1.png	after the button picture; the small arrow goes	howto.7	howto_buttons	howto	17	0	68	16	16	left	button	-
+howto.button2	px	71	work/qa/boxes/howto.button2.png	after the button picture; the small arrow goes	howto.8	howto_buttons	howto	17	18	71	16	16	left	button	-
+howto.button3	px	71	work/qa/boxes/howto.button3.png	after the button picture; the small arrow goes	howto.9	howto_buttons	howto	17	35	71	16	16	left	button	-
+bubble	px	88	work/qa/boxes/bubble.png	both lines in one speech bubble	bubble.1,bubble.2	bubble	bubble	16	22	88	34	20	center	bubble	-
 story.1	px	240	work/qa/boxes/story.1.png	one tile sheet for all 13 lines: about 107 cells wide together	story.1	story	story_1	8	0	240	16	16	center	story	64
 story.2	px	240	work/qa/boxes/story.2.png	one tile sheet for all 13 lines: about 107 cells wide together	story.2	story	story_2	8	16	240	16	16	center	story	64
 story.3	px	240	work/qa/boxes/story.3.png	one tile sheet for all 13 lines: about 107 cells wide together	story.3	story	story_2	8	32	240	16	16	center	story	64
-story.4	px	240	work/qa/boxes/story.4.png	one tile sheet for all 13 lines: about 107 cells wide together	story.4	story	story_2	8	48	240	16	16	center	story	64
+story.4	px	240	work/qa/boxes/story.4.png	one tile sheet for all 13 lines: about 107 cells wide together	story.4	story	story_2	7	48	240	16	16	center	story	64
 story.5	px	240	work/qa/boxes/story.5.png	one tile sheet for all 13 lines: about 107 cells wide together	story.5	story	story_3	8	64	240	16	16	center	story	64
 story.6	px	240	work/qa/boxes/story.6.png	one tile sheet for all 13 lines: about 107 cells wide together	story.6	story	story_3	8	80	240	16	16	center	story	64
 story.7	px	240	work/qa/boxes/story.7.png	one tile sheet for all 13 lines: about 107 cells wide together	story.7	story	story_3	8	96	240	16	16	center	story	64
-story.8	px	240	work/qa/boxes/story.8.png	one tile sheet for all 13 lines: about 107 cells wide together	story.8	story	story_3	8	112	240	16	16	center	story	64
+story.8	px	240	work/qa/boxes/story.8.png	one tile sheet for all 13 lines: about 107 cells wide together	story.8	story	story_3	7	112	240	16	16	center	story	64
 story.9	px	240	work/qa/boxes/story.9.png	one tile sheet for all 13 lines: about 107 cells wide together	story.9	story	story_4	8	128	240	16	16	center	story	64
 story.10	px	240	work/qa/boxes/story.10.png	one tile sheet for all 13 lines: about 107 cells wide together	story.10	story	story_5	8	144	240	16	16	center	story	64
 story.11	px	240	work/qa/boxes/story.11.png	one tile sheet for all 13 lines: about 107 cells wide together	story.11	story	story_5	8	160	240	16	16	center	story	64
-story.12	px	240	work/qa/boxes/story.12.png	one tile sheet for all 13 lines: about 107 cells wide together	story.12	story	story_5	8	176	240	16	16	center	story	64
+story.12	px	240	work/qa/boxes/story.12.png	one tile sheet for all 13 lines: about 107 cells wide together	story.12	story	story_5	9	176	240	16	16	center	story	64
 story.13	px	240	work/qa/boxes/story.13.png	one tile sheet for all 13 lines: about 107 cells wide together	story.13	story	story_6	8	192	240	16	16	center	story	64
 secret	px	64	work/qa/boxes/secret.png	sprites, 64 x 16	secret.1,secret.2	secret	finale_end	0	0	64	16	8	left	secret	-

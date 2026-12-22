@@ -47,11 +47,11 @@ STYLES = {
     "step_1": Style("6x13", 6, 5, paper=1),         # each how-to step has its own colour: the game lights them in turn
     "step_2": Style("6x13", 6, 6, paper=1),
     "step_3": Style("6x13", 6, 7, paper=1),
-    "button": Style("6x13B", 3, 15, paper=1),
+    "button": Style("6x13", 3, 15, paper=1),        # in bold "Gangan Guard" is 5 px too wide
     "bubble": Style("6x13B", 3, 3, paper=15, shadow=2),
     "story": Style("6x13", 5, 15, edge=11),
     "secret": Style("5x7", 4, 15, edge=1),
-    "tagline": Style("6x13B", 4, 1, paper=4),
+    "tagline": Style("gangan-narrow", 4, 1, paper=4),
 }
 
 

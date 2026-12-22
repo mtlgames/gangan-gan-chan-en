@@ -24,7 +24,8 @@ from lettering import ARTS, STYLES, Box
 ROOT = Path(__file__).resolve().parents[1]
 BOXES = ROOT / "docs" / "boxes.tsv"
 FILLER = "The quick brown fox jumps over the lazy dog, then naps. "
-PILL_CAP = 12           # columns of the tagline's round ends
+ARROW = 4               # columns between a button and its name in the how-to; they held a small arrow
+PILL_CAP = 12         # columns of the tagline's round ends
 LOGO_AT = [(1, 0, 2), (17, 6, 3), (0, 17, 3), (16, 23, 2)]     # the backdrop's logos: x, y in cells, palette
 LOGO_CELLS = 14         # each is a square of cells
 
@@ -64,10 +65,17 @@ def english(group, lines):
     return [t for cell in cells if cell != "-" for t in cell.split("\\n")]
 
 
+def in_font(text, style):
+    """text, or for a font without small letters its capitals, less what the font lacks"""
+    have = lettering.font(style.font).glyphs
+    return text if "a" in have else "".join(c for c in text.upper() if c == " " or c in have)
+
+
 def fill_up(text, style, w):
     """text plus filler, to within a few pixels of w; it starts elsewhere for each text, so lines don't share tiles"""
     start = sum(map(ord, text)) * 5 % len(FILLER)
-    for char in (FILLER * 9)[start:].lstrip():
+    text = in_font(text, style)
+    for char in in_font((FILLER * 9)[start:].lstrip(), style):
         if lettering.width((text + char).rstrip(), style) > w:
             break
         text += char
@@ -86,9 +94,9 @@ def marker(group):
 
 
 def erase(pixels, lines, group):
-    """Paint the Japanese of a group over with its paper, and the small arrow in a button's box."""
-    bpp = pictures.PICTURES[group.picture].bpp
-    for area in [lines[i][3:7] for i in group.lines] + ([group.box[:4]] if group.style == "button" else []):
+    """Paint the Japanese of a group over with its paper, and the small arrow left of a button's name."""
+    bpp, (x, y, w, h) = pictures.PICTURES[group.picture].bpp, group.box[:4]
+    for area in [lines[i][3:7] for i in group.lines] + ([(x - ARROW, y, w + ARROW, h)] if group.style == "button" else []):
         for y in range(area[1], area[1] + area[3]):
             for x in range(area[0], area[0] + area[2]):
                 pal = pixels[y][x] >> bpp       # the cell keeps its palette, so pictures beside the text do too

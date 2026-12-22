@@ -53,8 +53,8 @@ copy goes to `gfx/<picture>.png` and the build puts it in. Rules, all enforced b
 - The Endless stage (record 31) shows the how-to sheet through its own map `$99:B784`. Its tiles stay.
 - The logo's map holds only low bytes: no flipped tiles, always palette 2 (the title code adds it).
 - `$87:C800` (14 rows) draws the finale's bed and END from the story sheet: those tiles are off limits.
-- Extra room (`SPARE` in `tools/pictures.py`): empty tiles at the end of the password (48), bubble (11) and story (8)
-  sheets, and 64 more tiles for the pause list. **Verified** on video memory of all 89 scenes: no visible layer shows them.
+- Extra room (`SPARE` in `tools/pictures.py`): empty tiles in the logo sheet (5, for the tagline; seen free on the three
+  title screens by `box_check.py`) and at the end of the password (48), bubble (11) and story (8) sheets, and 64 more tiles for the pause list. **Verified** on video memory of all 89 scenes: no visible layer shows them.
   The pause sheet then grows from `$800` to at most `$C00` bytes, moves to the second MiB, and its upload record
   `$82:CEA7` is changed. VRAM `$3A00`-`$3BFF` holds leftovers of the boot screens; the credits load their own tiles there.
 - The backdrop's four logos are one 14 x 14 cell drawing (73 tiles) stamped at cells 1,0 / 17,6 / 0,17 / 16,23 in
@@ -66,9 +66,12 @@ copy goes to `gfx/<picture>.png` and the build puts it in. Rules, all enforced b
 `tools/redraw.py` letters it, `tools/box_check.py` proves it in the game. What to know when writing English:
 
 - Hint cards: 96 px, about 17 letters a line, 5 lines (6 at pitch 13). Widths: `python -X utf8 tools/lettering.py STYLE TEXT`.
-- Story: any line can be 240 px, but all 13 share one sheet: about 107 cells (850 px) together. A line may stay empty,
-  and `story_lines` (`$82:9F20`) says which lines each screen shows, so text can move between them.
-- Pause list: 144 px, the last line 80. How-to buttons: 72 and 75 px, with the small arrow painted over.
+- Story: any line can be 240 px, but all 13 share one sheet of 213 tiles, and the English uses all of them: a longer line
+  needs a shorter one elsewhere (the build says how many tiles are missing; 1 px left or right can save a few).
+- `story_lines` (`$82:9F20`) puts the lines on a page of 64 tile rows, at least one blank row before each. The screens show
+  rows 4-5, 11-18, 21-31, 36-37, 43-50 and 54-58; its reader is `$82:9401`. The English order is `STORY_ROWS` in
+  `tools/extract.py`, used when the story picture is English.
+- Pause list: 144 px, the last line 81. How-to buttons: 68 and 71 px, with the small arrow painted over.
 - Tagline: the pill was widened from 136 to 158 px; its text has 144.
 
 **Verified** by `tests/test_extract.py` (roundtrip, coverage) and `tools/debug/picture_check.py` (every picture equals
@@ -76,6 +79,7 @@ video memory, on the original and with all mapped pictures re-encoded).
 
 ## Already English, or left alone
 
+- **Kept Japanese:** rows `logo` and `logo-bg` (D10, `script/keep_jp.txt`). The other 14 rows are English (phase 6).
 - English: title menu, Option, PASSWORD heading, PAUSE, READY, GO!!, CLEAR!, YOU WIN, YOU LOSE, DRAW, TIME UP!, HUD,
   credits (`$9A:8000`), END, the bonus results (`$8D:EDC0`: HIT RATE, PERFECT RATE, COMBO, TOTAL, % and pts).
 - Symbols only, kept: the message the secret password shows (circle, square, star, ?, x, !!: same sheet and map as
