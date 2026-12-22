@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 7. Insert, fit, check (not started). Last build: `build/ganchan_en.sfc`, 2 MiB, all English in (2026-12-23).
+- **Phase:** 8. QA in the emulator (not started). Last build: `build/ganchan_en.sfc`, 2 MiB, all English in (2026-12-23).
 - **Done:**
   - Phase 0, setup (2026-12-23). Check: `tools/doctor_check.py`.
   - Phase 1, recon (2026-12-23): notes in `docs/re/` (start with `graphics.md`). Check: `tools/check.py`, which tests
@@ -28,13 +28,17 @@ Updated at the end of every session. Keep it to what the next session needs; his
     6 lines, 2 pictures) stays Japanese (D10). Names: D11 and `glossary.md`. The ending's line order changed (D12). Check:
     `tools/translate_check.py` (lint, both reviews passed on this text, pictures up to date and in the build). Reviews:
     `tools/review.py batch story`; small findings and their rulings: `docs/polish.md`.
+  - Phase 7, insert and check (2026-12-23): `parts.repack` logs every write with the bytes it replaces, and
+    `tests/test_writes.py` compares the build with the original: no byte outside `tools/allowed_ranges.txt`, no unlogged
+    or doubled write, every part read back through the game's own pointers, the Japanese logo and all other cells and
+    tiles unchanged. Check: `tools/insert_check.py` (`tools/check.py`, `tools/translate_check.py`, cold boot; 10 s).
+    It doesn't look at the English on the screens: that is phase 8.
 - **What recon changes for the plan:** the game has no text strings and no Japanese font. All Japanese is pre-drawn
   tiles, 16 redraw jobs, so there is no string viewer: `tools/debug/survey_scenes.tsv` maps each redraw job to the scenes
   that show it.
-- **Next:** phase 7. The pictures already go in through `build.py`, and `docs/polish.md` is ticked. Missing: `romdiff.py`
-  over the allowed ranges (parts in place, header, the moved blocks in the second MiB) in `tools/check.py`, which then is
-  the phase check. Phase 8 then tours every scene of the English build; phase 6 only looked at the scenes
-  with text, not at the stages.
+- **Next:** phase 8. Tour every scene of the English build (`tools/debug/regen.py` takes `--rom` and `--out`), beside the
+  original's shots in `work/states/`; phase 6 only looked at the scenes with text, not at the stages. Text scenes need
+  zoomed crops, and the verdicts come from the review agent through the skill's `vqa.py` or `review_agent.py`.
 - **Tight spots when a line changes:** the story sheet is full (213 of 213 tiles), the tagline too (144 px);
   `tools/redraw.py` and `build.py` say what doesn't fit.
 - **Emulator runs can queue** for minutes: the slots are shared with the other projects on this machine (10 at once).

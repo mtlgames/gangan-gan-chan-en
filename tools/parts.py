@@ -94,35 +94,47 @@ class Extra:
     """Hands out space in the second MiB. A group never crosses a bank: the unpacker's source index can't."""
 
     def __init__(self):
-        self.data = bytearray()
+        self.size = 0
+        self.blocks = []        # (file offset, bytes, name)
 
     def add(self, blocks):
         """{name: packed bytes} -> {name: CPU address}"""
         total = sum(map(len, blocks.values()))
         if total > 0x8000:
             raise ValueError(f"{', '.join(blocks)}: {total:X} bytes don't fit in one bank")
-        if len(self.data) % 0x8000 + total > 0x8000:
-            self.data.extend(bytes(-len(self.data) % 0x8000))
+        if self.size % 0x8000 + total > 0x8000:
+            self.size += -self.size % 0x8000
         out = {}
         for name, packed in blocks.items():
-            bank = EXTRA_BANKS[len(self.data) >> 15]
-            out[name] = bank << 16 | 0x8000 | len(self.data) & 0x7FFF
-            self.data.extend(packed)
+            bank = EXTRA_BANKS[self.size >> 15]
+            out[name] = bank << 16 | 0x8000 | self.size & 0x7FFF
+            self.blocks.append((ROM_SIZE + self.size, packed, name))
+            self.size += len(packed)
         return out
 
 
-def fix_checksum(rom):
-    rom[CHECKSUM:CHECKSUM + 4] = b"\xff\xff\0\0"
-    total = sum(rom) & 0xFFFF
-    rom[CHECKSUM:CHECKSUM + 4] = (total ^ 0xFFFF).to_bytes(2, "little") + total.to_bytes(2, "little")
+def checksum(rom):
+    """The four header bytes: complement, sum. They always add up to 2 x FF, whatever they hold."""
+    total = sum(rom[:CHECKSUM]) + 0x1FE + sum(rom[CHECKSUM + 4:]) & 0xFFFF
+    return (total ^ 0xFFFF).to_bytes(2, "little") + total.to_bytes(2, "little")
 
 
-def repack(rom, parts, move_all=False):
+def repack(rom, parts, move_all=False, writes=None):
     """The original ROM plus parts -> the new ROM. move_all moves every compressed part and blanks its old place: a
-    screen that still works then proves the packer, the pointers and the second MiB (tools/moved_check.py)."""
+    screen that still works then proves the packer, the pointers and the second MiB (tools/moved_check.py).
+    writes: a list that gets every write as (offset, original bytes, new bytes, name), for tools/romdiff.py."""
     if len(rom) != ROM_SIZE or parts.keys() != PARTS.keys():
         raise ValueError("needs the original 1 MiB ROM and exactly the parts of unpack()")
     original, out, extra, groups = unpack(rom), bytearray(rom), Extra(), {}
+    log = {}
+
+    def put(at, data, by):
+        """Every change of the ROM goes through here."""
+        entry = (bytes(rom[at:at + len(data)]).ljust(len(data), b"\xff"), bytes(data))
+        if log.setdefault(at, (*entry, by))[:2] != entry:       # the same again is fine: cards share a bank byte
+            raise ValueError(f"{by}: file offset {at:X} was already written by {log[at][2]}")
+        out[at:at + len(data)] = data
+
     for name, part in PARTS.items():
         if len(parts[name]) != part.size and not part.size < len(parts[name]) <= part.most:
             raise ValueError(f"{name}: {len(parts[name]):X} bytes, must stay {part.size:X}")
@@ -132,12 +144,11 @@ def repack(rom, parts, move_all=False):
             at, new = lz.offset(part.record), extra.add({name: parts[name]})[name]
             if out[at] << 16 | out[at + 2] | out[at + 3] << 8 != part.addr or out[at + 6] | out[at + 7] << 8 != part.size:
                 raise ValueError(f"{name}: {part.record:X} isn't its upload record")
-            out[at] = new >> 16
-            out[at + 2:at + 4] = (new & 0xFFFF).to_bytes(2, "little")
-            out[at + 6:at + 8] = len(parts[name]).to_bytes(2, "little")
+            put(at, bytes([new >> 16]), f"{name} bank")
+            put(at + 2, (new & 0xFFFF).to_bytes(2, "little"), f"{name} source")
+            put(at + 6, len(parts[name]).to_bytes(2, "little"), f"{name} size")
         elif parts[name] != original[name]:
-            at = lz.offset(part.addr)
-            out[at:at + part.size] = parts[name]
+            put(lz.offset(part.addr), parts[name], name)
 
     for names in groups.values():
         packed, room = {}, {}
@@ -150,22 +161,28 @@ def repack(rom, parts, move_all=False):
         for name in names:
             at = lz.offset(PARTS[name].addr)
             if move:
-                out[at:at + room[name]] = b"\xff" * room[name]
-            else:
-                out[at:at + len(packed[name])] = packed[name]
+                put(at, b"\xff" * room[name], f"{name} old place")
+            elif parts[name] != original[name]:
+                put(at, packed[name], name)
             pointers = pointer_bytes(rom, name)
             if not pointers:
                 raise ValueError(f"{name}: no pointer found")
             for places in pointers:
                 if bytes(rom[p] for p in places) != PARTS[name].addr.to_bytes(3, "little"):
                     raise ValueError(f"{name}: the pointer at file offset {places[0]:X} isn't the documented one")
-                for place, value in zip(places, where[name].to_bytes(3, "little")):
-                    out[place] = value
+                if move:
+                    for place, value in zip(places, where[name].to_bytes(3, "little")):
+                        put(place, bytes([value]), f"{name} pointer")
 
-    if extra.data:
-        out += extra.data.ljust(ROM_SIZE, b"\xff")
-        out[SIZE_BYTE] = 0x0B       # 2 MiB
-    fix_checksum(out)
+    if extra.blocks:
+        out += b"\xff" * ROM_SIZE
+        for at, data, name in extra.blocks:
+            put(at, data, f"{name} moved")
+        put(SIZE_BYTE, b"\x0b", "ROM size: 2 MiB")
+    if log:
+        put(CHECKSUM, checksum(out), "checksum")
+    if writes is not None:
+        writes += [(at, *entry) for at, entry in sorted(log.items())]
     return bytes(out)
 
 

@@ -1,0 +1,48 @@
+# File offsets the English build may change (hex, inclusive), one range a line. tests/test_writes.py holds the build to it.
+# Written by hand from docs/re/, not from tools/parts.py, so a wrong address there shows up here.
+# Not listed because it stays Japanese (D10) or has no text: the logo map 06BD20, the title card backdrop 070000 and 076600.
+
+# header
+007FD7          ROM size, 2 MiB
+007FDC-007FDF   checksum
+
+# pointers and upload records (the moved blocks)
+01301E          password card: bank
+013020-013021   password card: address
+01303B          hint cards: bank, shared by the four
+01311E          area card: bank
+013120-013121   area card: address
+0136D5-0136DC   hint cards: four addresses
+014EA7          pause sheet record: bank
+014EA9-014EAA   pause sheet record: address
+014EAD-014EAE   pause sheet record: size
+080300-080302   how-to stage: sheet
+080308-08030A   how-to stage: map
+08030C-08030E   how-to stage: second map
+0803E0-0803E2   how-to stage: sheet, second stage record
+
+# parts, in place
+011F20-011F4D   ending: line table
+027390-027A0F   ending: map
+02CC80-02EC7F   password screen: map
+060000-061FFF   password screen: sheet
+062E10-06360F   pause list: sheet
+063630-063C2F   pause list: map
+064130-064868   hint card 0
+064869-064F4B   hint card 1
+064F51-0654A6   hint card 2
+0654A7-065B3E   hint card 3
+065B44-065E3D   password card
+065E3E-0665B3   area card
+066FB4-0673B3   secret message: sprites
+068000-069FFF   title: sheet (the tagline's tiles; the logo's are checked by picture)
+06C120-06C19F   title: tagline map
+0BE90A-0BF0B5   how-to stage: map
+0BF0B6-0BF5F2   how-to stage: second map
+0C18C0-0C367C   how-to stage: sheet
+0D8000-0DB6FF   bubble: sheet
+0DB700-0DBEFF   bubble: map
+0DC000-0DEFFF   ending: sheet
+
+# second MiB: one bank is enough for the moved blocks
+100000-107FFF   moved blocks

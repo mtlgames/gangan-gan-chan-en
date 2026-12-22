@@ -5,7 +5,8 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder. Read its
 ## Commands (run from repo root)
 - Setup:    `git config core.hooksPath tools/hooks` (once per clone; the pre-commit hook runs the check). Emulator and tools: `python -X utf8 "$(python tools/skill.py)/scripts/fetch_emu.py" mesen --version qa-3` (also `asar --version v1.91`, `flips --version v198`), then copy `tools/emu-config/mesen-settings.json` to `tools/mesen/settings.json`
 - Build:    `python -X utf8 build.py`        -> build/ganchan_en.sfc (checks the dump against `rom.sha1` first)
-- Check:    `python -X utf8 tools/check.py`  (tests + lint; the pre-commit hook runs this)
+- Check:    `python -X utf8 tools/check.py`  (tests + lint; the pre-commit hook runs this). Everything at once, with reviews, build and smoke: `python -X utf8 tools/insert_check.py` (10 s)
+- ROM diff: `tests/test_writes.py` holds the build to `tools/allowed_ranges.txt`; when a new place must change, add its range there by hand from `docs/re/`
 - Rebuild:  `python -X utf8 tools/moved_check.py` after a change to `tools/parts.py` or `tools/lz.py` (all packed blocks moved, screens compared with the original; 15 s)
 - Extract:  `python -X utf8 tools/extract.py --boxes` -> `work/gfx/*.png` (originals) and `boxes/`. English copies go in `gfx/`; rules in `docs/re/graphics.md` §Pictures
 - Pictures: `python -X utf8 tools/debug/picture_check.py` after a change to `tools/canvas.py` or `tools/pictures.py` (compares with video memory; 70 s)

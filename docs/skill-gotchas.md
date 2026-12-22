@@ -42,3 +42,6 @@
   with `qa_gate.py verdict` makes a re-review after each fix cheap.
 - platform-snes.md: Super Famicom booklet scans often name every enemy; the game itself may spell a name in Latin letters
   (here GANCHANS on the Option screen). Look there before romanising.
+- pipeline.md: `romdiff.py --writes` also accepts changes outside the allowed ranges when a write covers them, so run it
+  twice: ranges without the log, then the log without ranges. Pointers that share a bank byte must be logged once, or
+  they count as overlapping writes.

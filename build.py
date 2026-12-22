@@ -19,11 +19,11 @@ SRC = ROOT / "rom" / "Gangan Gan-chan (Japan).sfc"
 OUT = ROOT / "build" / "ganchan_en.sfc"
 
 
-def build(out=OUT, edits=None):
-    """edits = {part name: new unpacked bytes}; default: the English pictures in gfx/."""
+def build(out=OUT, edits=None, writes=None):
+    """edits = {part name: new unpacked bytes}; default: the English pictures in gfx/. writes: see parts.repack."""
     check_rom.check()
     rom = SRC.read_bytes()
-    image = parts.repack(rom, parts.unpack(rom) | (extract.load_edits(rom) if edits is None else edits))
+    image = parts.repack(rom, parts.unpack(rom) | (extract.load_edits(rom) if edits is None else edits), writes=writes)
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(image)
