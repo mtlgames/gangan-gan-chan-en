@@ -8,7 +8,7 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder. Read its
 - Check:    `python -X utf8 tools/check.py`  (tests + lint; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/ganchan_en.sfc --out work/qa/smoke --route tools/routes/boot.txt --smoke`
 - Doctor:   `python -X utf8 tools/doctor_check.py` (phase-0 check: repo wiring, guard, build + smoke)
-- Scenes:   added in phase 2 (debug tool: any screen from a cold boot; never ask the user to play to a scene)
+- Scenes:   `python -X utf8 tools/debug/regen.py [SCENE ...]` -> state and proof shot in `work/states/` (list: `tools/debug/scenes.tsv`; all 89 take about 4 minutes, so run in the background). Frames of one scene: `tools/debug/explore.py SCENE:FRAMES:EVERY`. Never ask the user to play to a scene.
 - Release:  `python -X utf8 tools/release.py --version X.Y` (added in phase 9: patch + verify; never publish without the user)
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 

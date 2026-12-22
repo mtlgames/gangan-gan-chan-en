@@ -1,0 +1,17 @@
+# survey id (docs/re/graphics.md)	scenes (tools/debug/scenes.tsv) whose shot shows it
+logo	title title_spin title_other title_newgame
+tagline	title title_other title_newgame
+logo-bg	card_0 card_1 card_2 card_3 area_0
+hint-0	card_0
+hint-1	card_1
+hint-2	card_2
+hint-3	card_3
+pw-card	card_pw_0 card_pw_1 card_pw_2 card_pw_3 card2_pw_0 card2_pw_1 card2_pw_2 card2_pw_3
+area	area_0 area_1 area_2 area_3
+pw-help	password
+pw-wrong	password_wrong
+pause	pause
+howto	howto howto_clear
+bubble	bubble
+story	story_1 story_2 story_3 story_4 story_5 story_6
+secret	finale_end

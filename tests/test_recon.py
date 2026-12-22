@@ -46,6 +46,15 @@ def test_raw_text_sheets_have_an_upload_record(rom, source, vram):
     assert any(src == source and to == vram for _, src, _, to, _ in dma_records.records(rom))
 
 
+def test_password_table(rom):
+    at = lz.offset(0x838BFB)
+    entries = [tuple(rom[at + i:at + i + 4]) for i in range(0, 36, 4)]
+    assert entries[1:4] == [(1, 1, 1, 3), (2, 2, 2, 0), (3, 3, 3, 1)]  # Hawaii BBBG, China RRRY, Egypt GGGB
+    assert entries[8] == (2, 0, 1, 0xFF)                               # the secret one: R Y B and an empty slot
+    assert rom[at + 36] == 0xFF
+    assert rom[lz.offset(0x839586):lz.offset(0x839586) + 9].hex() == "00060c1240464c5280"
+
+
 def test_every_survey_row_is_documented():
     found = re.findall(r"^\| ([a-z][\w-]*) \|", SURVEY, re.M)
     assert found == ROWS

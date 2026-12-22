@@ -36,8 +36,10 @@ by sprites (`text.md` says how that was checked). Each row below is one redraw j
 
 ## Already English, or left alone
 
-- English: title menu, Option, PASSWORD heading, PAUSE, READY, GO!!, YOU LOSE, HUD, credits (`$9A:8000`), END, the
-  results sheet (`$8D:EDC0`, RATED, % and pts: tiles read, screen not seen yet).
+- English: title menu, Option, PASSWORD heading, PAUSE, READY, GO!!, CLEAR!, YOU WIN, YOU LOSE, DRAW, TIME UP!, HUD,
+  credits (`$9A:8000`), END, the bonus results (`$8D:EDC0`: HIT RATE, PERFECT RATE, COMBO, TOTAL, % and pts).
+- Symbols only, kept: the message the secret password shows (circle, square, star, ?, x, !!: same sheet and map as
+  `pw-help`, scene `password_secret`). A redraw of that sheet must leave those tiles alone.
 - Kept: the inscriptions in the photo of the real gate on the China card (`$8E`), plaques in the China stage tiles
   (`$97:8000`) and emblems on enemy sprites. They are scenery, nothing a player reads.
 
@@ -47,8 +49,10 @@ by sprites (`text.md` says how that was checked). Each row below is one redraw j
 2. Static sweep: all 32 banks at 4bpp and 2bpp, the 6 stage tilesets and the card blocks after unpacking, and the sprite
    banks as 3x3-tile cells (`tools/bank_sheets.py`, `tools/cell_sheet.py`), all read by eye.
 
-Not covered: the results screen and the 2-player win screen on a live run (phase 2 scenes), and 8bpp data (none known:
-the Mode 7 logo is converted from the title tiles at `$82:A494`, so one redraw covers both).
+3. Phase 2 warps: a cold-boot shot of every screen type, stage, result banner, item effect and ending
+   (`tools/debug/scenes.tsv`), all read by eye. No new Japanese turned up.
+
+Not covered: 8bpp data (none known: the Mode 7 logo is converted from the title tiles at `$82:A494`, so one redraw covers both).
 
 ## Upload records
 
