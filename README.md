@@ -19,7 +19,16 @@ helps most.
 | Title logo, also behind the hint cards | Left in Japanese: it has no official English version |
 | Menus, results, credits | Already English in the original |
 
-Known issues: see [Issues](../../issues).
+Tested in the Mesen emulator, not on a real console. Known issues: see [Issues](../../issues).
+
+## Which ROM
+
+| | Size | CRC32 | MD5 | SHA-1 |
+|---|---|---|---|---|
+| Original: `Gangan Gan-chan (Japan).sfc`, no copier header | 1,048,576 bytes | `A220C6D5` | `c82666233f216db472c77f8fd611da6b` | `640e2c49dfdb056f51369c6780f0683b6dd17565` |
+
+The patched ROM is 2 MiB; its checksums are in the README of each release. Start it from power-on, not from a savestate
+of the Japanese game. Unofficial patch: no pre-patched ROMs here.
 
 ## What's here
 

@@ -70,7 +70,9 @@ copy goes to `gfx/<picture>.png` and the build puts it in. Rules, all enforced b
   needs a shorter one elsewhere (the build says how many tiles are missing; 1 px left or right can save a few).
 - `story_lines` (`$82:9F20`) puts the lines on a page of 64 tile rows, at least one blank row before each. The screens show
   rows 4-5, 11-18, 21-31, 36-37, 43-50 and 54-58; its reader is `$82:9401`. The English order is `STORY_ROWS` in
-  `tools/extract.py`, used when the story picture is English.
+  `tools/extract.py`, used when the story picture is English. The list must fill all 64 rows: the game never clears the
+  page, and rows it doesn't write (59-61 are on the last screen) show what the last stage left in memory. The original
+  ends with a line in rows 62-63, which no screen shows; so does the English (`STORY_CLOSER`).
 - Pause list: 144 px, the last line 81. How-to buttons: 68 and 71 px, with the small arrow painted over.
 - Tagline: the pill was widened from 136 to 158 px; its text has 144.
 

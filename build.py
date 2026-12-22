@@ -26,7 +26,8 @@ def build(out=OUT, edits=None, writes=None):
     image = parts.repack(rom, parts.unpack(rom) | (extract.load_edits(rom) if edits is None else edits), writes=writes)
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_bytes(image)
+    if not out.is_file() or out.read_bytes() != image:     # tools/release.py runs checks that build and read it at once
+        out.write_bytes(image)
     return out
 
 

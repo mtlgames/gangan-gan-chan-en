@@ -57,3 +57,11 @@
 - emulator-qa.md: `qa_gate.py init --build` can't tell that a sheet was put together from an older build's frames. Stamp
   each folder of frames with the ROM's hash and refuse to make sheets from others (`tools/tour.py` here).
 - emulator-qa.md: `qa_gate.py todo` prints CRLF on Windows: `for f in $(... todo)` in Git Bash needs `| tr -d '\r'`.
+- emulator-qa.md: a warp from a cold boot has clean memory, a played game what the last stage left there. A redraw that
+  writes less than the original (here a shorter line list) shows that junk only in real play: 342 passed sheets missed a
+  garbage band the playtester saw at once. Let the warp fill the page buffer with junk before the game builds it.
+- emulator-qa.md: a cheat script for `play.py` must keep no state (it starts anew each step from a savestate): hang its
+  writes on a routine the stage runs every frame. A cheat that holds a counter also changes it before the stage starts.
+- emulator-qa.md: `play.py` and `emu.py` time out (exit 124) when many agents share the slots; the session is unchanged,
+  the same call works again. `box_check.py` took 4 minutes instead of 70 s beside seven playtesters: run gates after them.
+- pipeline.md: `build.py` that leaves an unchanged file alone lets release gates that build and read it run at once.

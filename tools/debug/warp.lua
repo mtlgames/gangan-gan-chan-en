@@ -198,6 +198,11 @@ if S then
   -- Credits run a list of (time, step) at $82:91C3, place $1805: jump to its last four entries.
   if S.last_credit then L.on_exec(0x828AA5, 0x828AA5, once(function() poke16(0x7E1805, 0x70) end)) end
   -- Story text: $1814 = 4 x group + phase (0 set, 1 fade in, 2 hold, 3 fade out); start at the wanted group.
+  -- A warp comes with clean memory, a played game with what the last stage left. Junk in the story's page buffer
+  -- ($7F:E000) before the game fills it: rows it doesn't write then show (the playtest of phase 9 found such a band).
+  if S.on == "finale" then
+    L.on_exec(0x829401, 0x829401, once(function() for a = 0x7FE000, 0x7FEFFF do poke(a, 0x11) end end))
+  end
   if S.story then L.on_exec(0x829826, 0x829826, once(function() poke(0x7E1814, 4 * (S.story - 1)) end)) end
 end
 

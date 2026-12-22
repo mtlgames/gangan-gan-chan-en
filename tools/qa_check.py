@@ -47,7 +47,7 @@ def command(name, *cmd):
 
 def smoke():
     bad = list(command("build", "build.py"))
-    return bad or list(command("smoke", Path(SCRIPTS) / "emu.py", tour.ROMS["en"], "--out", "work/qa/smoke",
+    return bad or list(command("smoke", Path(SCRIPTS) / "emu.py", tour.ROMS["en"], "--out", "work/qa/smoke_qa",
                                "--route", "tools/routes/boot.txt", "--smoke"))
 
 

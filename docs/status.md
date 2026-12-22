@@ -2,8 +2,8 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release (not started). Last build: `build/ganchan_en.sfc`, 2 MiB, sha1 `8a35eb18...`, all QA passed
-  (2026-12-23).
+- **Phase:** 9. Release, done: `release/Gangan_Gan-chan_EN_v1.0.zip` is built and verified, not published (2026-12-23).
+  Last build: `build/ganchan_en.sfc`, 2 MiB, CRC32 and SHA-1 in the zip's README, sha1 `55667364...`.
 - **Done:**
   - Phase 0, setup (2026-12-23). Check: `tools/doctor_check.py`.
   - Phase 1, recon (2026-12-23): notes in `docs/re/` (start with `graphics.md`). Check: `tools/check.py`, which tests
@@ -41,18 +41,24 @@ Updated at the end of every session. Keep it to what the next session needs; his
     agent on each of 342 sheets. The agent found all four defects planted as a test, with no false alarm. Fixed on the
     way: speech bubble 4 px off centre, wrong-password line 2 px off and its heart no longer yellow, a full stop that
     looked like a star. No save files and no variable text in this game, so no stress saves; `textcover.py` has no
-    strings to read. Not covered: play through whole stages by hand, that is phase 9's playtest.
+    strings to read.
+  - Phase 9, release (2026-12-23): seven agent playtesters played all 16 stages, the three bonus stages, 2 Players, both
+    endings and every menu in one go, not by warp (`docs/bugs.md`). One bug, fixed: a band of garbage tiles under the last
+    line of the second ending, which the tour's warps could not show; `warp.lua` now makes them show it. Tour repeated
+    on the fixed build. Check: `tools/release.py --version 1.0 --force`. The zip's README is `docs/patch/README.md`, the
+    project page's pictures are in `docs/screenshots/`.
 - **What recon changes for the plan:** the game has no text strings and no Japanese font. All Japanese is pre-drawn
   tiles, 16 redraw jobs, so there is no string viewer: `tools/debug/survey_scenes.tsv` maps each redraw job to the scenes
   that show it.
-- **Next:** phase 9. `tools/release.py` from the skill's `assets/release.py` (its `BUILT` = `build/ganchan_en.sfc`; its QA
-  step = `tools/qa_check.py`), README with the base ROM's hashes, and the agent playtest of all four areas, a bonus stage,
-  2 Players and both endings (`--var GOD=1` for fights). If the build changes: AGENTS.md, line Tour. The original's shots
-  are in `work/qa/states_jp/` and `work/qa/flows_jp/`; they stay valid while warp.lua, scenes.tsv and flows.tsv do.
+- **Next:** publishing v1.0 is the owner's call. If the build changes: AGENTS.md, line Tour, then play what changed and add
+  a round to `docs/bugs.md`, then `tools/release.py` with a new version. The original's shots are in
+  `work/qa/states_jp/` and `work/qa/flows_jp/`; they stay valid while warp.lua, scenes.tsv and flows.tsv do.
 - **Tight spots when a line changes:** the story sheet is full (213 of 213 tiles), the tagline too (144 px);
   `tools/redraw.py` and `build.py` say what doesn't fit.
 - **Emulator runs can queue** for minutes: the slots are shared with the other projects on this machine (10 at once).
   Start independent runs in parallel, put many shots or probes into one run, and never wrap `emu.py` in `timeout`.
 - **Open bugs:** none.
 - **Waiting on the user:** nothing blocking. Good to know: the logo stays Japanese by D5, as no official English version
-  turned up (D10 says where was looked and how to switch to an English one).
+  turned up (D10 says where was looked and how to switch to an English one). An enemy of the bonus stages wears a helmet
+  with an emblem that looks like a swastika: the original's art, left alone. The patch was tested in Mesen only, not on a
+  console.

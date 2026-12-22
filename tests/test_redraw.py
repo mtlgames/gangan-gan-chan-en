@@ -169,10 +169,12 @@ def test_the_ending_shows_every_line_once_inside_its_screens(rom, original, tmp_
     for at in range(0, table.index(0xFF), 3):
         assert table[at] >= 1       # the game draws 256 blank rows for a 0
         row += table[at]
-        assert any(a <= row <= b - 1 for a, b in ((4, 5), (11, 18), (21, 31), (36, 37), (43, 50), (54, 58)))
-        seen.append((table[at + 1] | table[at + 2] << 8) // 0x80)
+        if row != 62:               # the last line, below the last screen, only blanks the rows above it
+            assert any(a <= row <= b - 1 for a, b in ((4, 5), (11, 18), (21, 31), (36, 37), (43, 50), (54, 58)))
+            seen.append((table[at + 1] | table[at + 2] << 8) // 0x80)
         row += 2
-    assert sorted(seen) == list(range(13)) and row <= 64
+    assert sorted(seen) == list(range(13))
+    assert row == 64                # rows the list doesn't write show what the last stage left in memory
     extract.to_image(rom, "story", pictures.decode(original, "story")).save(tmp_path / "story.png")
     assert "story_lines" not in extract.load_edits(rom, tmp_path)       # the Japanese picture keeps the game's order
 
