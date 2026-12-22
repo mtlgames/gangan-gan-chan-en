@@ -1,0 +1,57 @@
+# Graphics text survey (all Japanese in the game)
+
+The game has **no Japanese strings and no Japanese font**: every Japanese word is pre-drawn tiles placed by a tilemap or
+by sprites (`text.md` says how that was checked). Each row below is one redraw job.
+
+`Seen` = shown by the running original (route in `scenes.md`). Sources are CPU addresses; `LZ` = compressed
+(`compression.md`), the rest is raw and can be edited in place. 4bpp unless noted.
+
+| Id | Screen | Japanese | Tiles | Map | Seen |
+|---|---|---|---|---|---|
+| logo | Title; spinning logo at boot | ガンガンガンチャン | `$8D:8000`-`9FFF` -> VRAM `$4000` | `$8D:BD20` (32 wide, low bytes only) | yes |
+| tagline | Title, banner over the logo | スーパーコミカルアクションゲーム | in `$8D:8000`-`9FFF` | same map | yes |
+| logo-bg | Hint and area cards, scrolling backdrop | ガンガンガンチャン, small and slanted | `$8E:8000` on -> VRAM `$0800` | `$8E:E600`, BG2 | yes |
+| hint-0 | Card, area 0 (city) | カゲは ニンポー / コノハガクレで / 消えるから / 気をつけて！ | LZ `$8C:C130` | built in code | yes |
+| hint-1 | Card, area 1 (Hawaii) | ハイビーが / 怒りだしたら / ポヨヨンを / ぶつけてくるわ | LZ `$8C:C869` | same | yes |
+| hint-2 | Card, area 2 (China) | シェイシェイは / 火を吹くから / 近寄ってはダメ | LZ `$8C:CF51` | same | yes |
+| hint-3 | Card, area 3 (Egypt) | ツータンの / 呪い吐息は / ポヨヨンを / 爆発させるわ！ | LZ `$8C:D4A7` | same | yes |
+| pw-card | Card, password reminder, above 4 slots | パスワードだよ！ | LZ `$8C:DB44` | same | yes |
+| area | 2 Players, area select | どこで遊ぶの？ / (d-pad) で選んで / スタート・ボタン / を押してね！ | LZ `$8C:DE3E` | same | yes |
+| pw-help | Password entry | (left/right) でカーソル移動 / (up/down) でぽよよん選択 / スタート・ボタン / で決定だよっ！ | `$8C:8000`-`9FFF` -> VRAM `$1000` | `$85:CC80` (`$2000`), BG2 | yes |
+| pw-wrong | Password entry, wrong code | まちがってるよー♥ | same sheet | same map, other page (`$85:E140`) | yes |
+| pause | Pause list (Start in a stage) | five lines, below | 2bpp `$8C:AE10`-`B60F` -> VRAM `$3600` (tiles `$C0`-`$13F`) | `$8C:B630` (`$600`) -> `$3D00`, BG3 | yes |
+| howto | Attract mode, how to play | list below | LZ `$98:98C0` (stage records 24, 31) | LZ `$97:E90A` | yes |
+| bubble | End of loop 1, after the credits | ２周目も / ガンバってね！ | `$9B:8000`-`BFFF` -> VRAM `$0000` | `$9B:B700` -> `$4000` | yes |
+| story | End of loop 2 | list below | `$9B:C000`-`EFFF` -> VRAM `$1000`, sent in 3 strips by `$82:97AF` | `$84:F390` on, BG2 | yes |
+| secret | End of loop 2, left of the password | なぞの / パスワードだよ！ | sprites, `$8C:EFB4`-`F3B3` -> VRAM `$7000` | OAM list `$82:9A85` (last 4 of 8 entries, 64x16 px) | yes |
+
+**pause:** (4 red) ぽよよ～ん ストップ!! / (4 yellow) あんしん♥ バブルシールド / (4 green) てきタイム ストップ!! / (4 blue)
+はやいぞ!! ガンガンカ～ / (2 of each) てき さよ～なら♥. Text columns 13-30, two tile rows a line, blank tile `$2080`.
+
+**howto:** ① 同じ色のポヨヨンを / ４っためると… ② カギがとれるぞ！ ③ ４つのカギを / すべて集めて… ステージクリア!! ; buttons:
+ガンガンショット, ガンガンダッシュ, ガンガンガード. Dimmed and lit steps are the same tiles with another palette.
+
+**story** (one fade per group): こうして | 無事 / カオルちゃんを / 助けだし | ツータンたちの / 野望を / うちくだいた / ガンちゃんは |
+ふたたび | もとの / ヌイグルミに / もどるのでした | めでたし / めでたし.
+
+## Already English, or left alone
+
+- English: title menu, Option, PASSWORD heading, PAUSE, READY, GO!!, YOU LOSE, HUD, credits (`$9A:8000`), END, the
+  results sheet (`$8D:EDC0`, RATED, % and pts: tiles read, screen not seen yet).
+- Kept: the inscriptions in the photo of the real gate on the China card (`$8E`), plaques in the China stage tiles
+  (`$97:8000`) and emblems on enemy sprites. They are scenery, nothing a player reads.
+
+## How the survey was made
+
+1. Emulator tour of every screen type listed in `scenes.md`.
+2. Static sweep: all 32 banks at 4bpp and 2bpp, the 6 stage tilesets and the card blocks after unpacking, and the sprite
+   banks as 3x3-tile cells (`tools/bank_sheets.py`, `tools/cell_sheet.py`), all read by eye.
+
+Not covered: the results screen and the 2-player win screen on a live run (phase 2 scenes), and 8bpp data (none known:
+the Mode 7 logo is converted from the title tiles at `$82:A494`, so one redraw covers both).
+
+## Upload records
+
+8 bytes: bank, flags, source, VRAM word address, size. Lists at `$82:AEE5`, `$82:B6EF`, `$82:9132`, `$82:9F6C`,
+`$82:CEA7`, `$83:94FE`. `tools/dma_records.py` prints them; `tools/find_maps.py` matches a dumped screen's maps to ROM.
+**Verified** against the DMA log for the title, cards, password and how-to screens.

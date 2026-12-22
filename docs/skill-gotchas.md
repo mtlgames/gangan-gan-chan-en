@@ -4,3 +4,8 @@
   are ignored until that line is added.
 - setup.md: `doctor.py` fails "hook committed" until `tools/hooks/pre-commit` is in git, so commit the wiring first and
   flip phase 0's `passes` in a second commit.
+- pipeline.md: a small action game can have no strings at all (every line pre-drawn). Phases 4-6 then mean tile sheets,
+  redraw areas and a line list, and `boxes.py`, `textcover.py` and `jp_left.py` have nothing to read.
+- graphics.md: `tiles.py sweep` sheets are 128 px wide, one per bank; joining 6 side by side at 2x (`tools/bank_sheets.py`
+  here) let one reader survey a 1 MiB ROM in about 20 images. Sprite banks need a pass as WxH-tile cells too.
+- emulator-qa.md: `ppudump.lua` writes nothing, with exit 0, when `DUMP_AT` is past the route's last frame.

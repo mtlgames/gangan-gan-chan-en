@@ -12,4 +12,7 @@ Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 
 | File | Covers | State |
 |---|---|---|
-| <text.md> | <encoding, control codes, pointer tables> | <verified / partly guessed> |
+| `graphics.md` | **Start here.** Survey of all Japanese (16 redraw jobs) with sources and maps, upload records | verified; results and 2-player win screens not seen live |
+| `text.md` | Why there are no strings, pointers a redraw may need, free space | verified; free space is a candidate list |
+| `compression.md` | The block format, its callers, stage records | verified by roundtrip tests |
+| `scenes.md` | Scene flow and variables, routes to every screen | verified, guesses marked |
