@@ -14,6 +14,8 @@ Played build: `8a35eb186f9727a053a334025c9dc29fd1f05d57`
 |---|---|
 | area1 | New Game, stages 1-1 to 1-4, bonus stage and results, both cards of area 2, start of 2-1 |
 | area2 | password, stages 2-1 to 2-4, bonus stage and results, both cards of area 3, start of 3-1 |
+| area3 | password, stages 3-1 to 3-3 and the start of 3-4; `area3b`, on the build of round 2: 3-4, bonus stage and results, both cards of area 4, start of 4-1 |
+| area4 | password, stages 4-1 to 4-4, credits, speech bubble, both cards of the second loop, start of its first stage |
 | loop2 | password of the second loop, stages 4-1 to 4-4, second ending, secret password entered at the title |
 | menus | how-to and demo, Option, wrong passwords, 2 Players (a match to DRAW), all lives lost twice |
 | honest | stage 1-1 with every key earned, the three buttons, two of the pause list's combinations |

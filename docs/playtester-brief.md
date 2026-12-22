@@ -32,10 +32,11 @@ calls as the command that makes it. Play is frozen between calls, so take your t
 - **Clear a stage:** collect all four keys (they lie in the streets; small key icons top right show what you have), then
   stand on a star plate (black square, star in a coloured ring). The arrow at the edge points to the stage's enemy, not to a key.
 - **Cheat** (when the dispatch says so): GOD = no damage, the clock stays up; PIECES=4 = the four keys lie on the map
-  at once. A counter that jumps to 4, a key that appears twice, or a bar that never drops come from the cheat: no issue.
+  at once. A counter that jumps to 4, a key that appears twice, or a bar that never drops come from the cheat: no issue. GOD doesn't
+  help against Xiexie's fire (area 3): use `--back`.
 - **Bonus stage:** no keys; shoot or catch what comes until it ends by itself, then a results sheet.
 - Steer with long holds: `"left*40"` with `--wait 60 --every 20` shows the way he took. Blocked = he runs in place; go
-  round the block. One or two directions a call. Four keys and the plate take about 10 calls.
+  round the block. One or two directions a call. Four keys and the plate take 10 to 20 calls.
 
 ## Watch for
 - Japanese left on screen; wrong or missing letters; text cut off, outside its box, or covered.
