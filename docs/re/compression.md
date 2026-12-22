@@ -30,3 +30,5 @@ n = 0 means a 16-bit count follows the command byte. Output copies may overlap w
 `00` = raw. Entry 0 = tileset (`$6000`), 2 and 3 = maps (`$8000`), 4 = map data (`$4800`), 7 = palettes. Records 24 and
 31 use the how-to-play tileset. A repacked block that grows only needs its record or table entry repointed; the word table at
 `$82:B6D5` can't leave bank `$8C`, so moving a hint card further means patching the bank byte at `$82:B03B`.
+`tools/parts.py` writes all of these pointers. No known block copies from ROM (the `110nnnnn` command is never used), so
+an edit can't break another block. A block must not cross a bank.

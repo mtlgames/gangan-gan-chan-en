@@ -6,6 +6,7 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder. Read its
 - Setup:    `git config core.hooksPath tools/hooks` (once per clone; the pre-commit hook runs the check). Emulator and tools: `python -X utf8 "$(python tools/skill.py)/scripts/fetch_emu.py" mesen --version qa-3` (also `asar --version v1.91`, `flips --version v198`), then copy `tools/emu-config/mesen-settings.json` to `tools/mesen/settings.json`
 - Build:    `python -X utf8 build.py`        -> build/ganchan_en.sfc (checks the dump against `rom.sha1` first)
 - Check:    `python -X utf8 tools/check.py`  (tests + lint; the pre-commit hook runs this)
+- Rebuild:  `python -X utf8 tools/moved_check.py` after a change to `tools/parts.py` or `tools/lz.py` (all packed blocks moved, screens compared with the original; 15 s)
 - Smoke:    `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/ganchan_en.sfc --out work/qa/smoke --route tools/routes/boot.txt --smoke`
 - Doctor:   `python -X utf8 tools/doctor_check.py` (phase-0 check: repo wiring, guard, build + smoke)
 - Scenes:   `python -X utf8 tools/debug/regen.py [SCENE ...]` -> state and proof shot in `work/states/` (list: `tools/debug/scenes.tsv`; all 89 take about 4 minutes, so run in the background). Frames of one scene: `tools/debug/explore.py SCENE:FRAMES:EVERY`. Never ask the user to play to a scene.

@@ -28,7 +28,8 @@ Text drawn from codes, all English or digits, left as is:
 
 - Zero-filled tails, **candidates only** (sound data banks, not trap-tested): `$9C:D7D5`, `$9D:D731`, `$9E:F5B8`,
   `$9F:BF38`, each to the bank's end. Other zero runs lie inside graphics and maps: not free.
-- **Preferred:** grow the ROM from 1 to 2 MiB (header size byte `$FFD7` from `$0A` to `$0B`) and use banks `$A0`-`$BF`.
-  Guess until a build with data there boots; nothing in the original can point at it.
-- Most redraws fit in place: raw sheets keep their size, and `lz.compress` packs the card blocks to within 1% of the
-  original size. English needs different tiles, so measure each block.
+- **Used when needed:** the ROM grows from 1 to 2 MiB (header size byte `$FFD7` from `$0A` to `$0B`), banks `$A0`-`$BF`.
+  **Verified** by `tools/moved_check.py`: all eight compressed text blocks repacked, moved there and blanked at their old
+  place, and the card, area and how-to screens look the same as on the original.
+- `tools/parts.py` does this by itself: raw parts keep their place and size, a packed block goes back over the old one if
+  it fits, and otherwise its pointer group moves to the second MiB (the four hint cards share a bank byte, so together).

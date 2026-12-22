@@ -35,8 +35,8 @@ def main():
         missing = [s for s in a.scenes if s not in rows]
         if missing:
             sys.exit("not in scenes.tsv: " + ", ".join(missing))
-        listing = ROOT / "work" / "scenes_some.tsv"
-        listing.parent.mkdir(exist_ok=True)
+        listing = ROOT / a.out / "scenes_some.tsv"      # in --out, so two runs at once don't share it
+        listing.parent.mkdir(parents=True, exist_ok=True)
         listing.write_text("".join(rows[s] + "\n" for s in a.scenes), encoding="utf-8")
     elif subprocess.run(PY + ["-m", "pytest", "-q", "tests/test_debug_scenes.py"], cwd=ROOT).returncode:
         return 1

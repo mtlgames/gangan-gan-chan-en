@@ -25,6 +25,9 @@ by sprites (`text.md` says how that was checked). Each row below is one redraw j
 | story | End of loop 2 | list below | `$9B:C000`-`EFFF` -> VRAM `$1000`, sent in 3 strips by `$82:97AF` | `$84:F390` on, BG2 | yes |
 | secret | End of loop 2, left of the password | なぞの / パスワードだよ！ | sprites, `$8C:EFB4`-`F3B3` -> VRAM `$7000` | OAM list `$82:9A85` (last 4 of 8 entries, 64x16 px) | yes |
 
+Exact extents, by part name: `PARTS` in `tools/parts.py`. The story map is 13 lines of two tile rows (`$84:F390`-`FA0F`);
+the table at `$82:9F20` places them: blank rows before the line, offset of the line in the map, `FF` ends.
+
 **pause:** (4 red) ぽよよ～ん ストップ!! / (4 yellow) あんしん♥ バブルシールド / (4 green) てきタイム ストップ!! / (4 blue)
 はやいぞ!! ガンガンカ～ / (2 of each) てき さよ～なら♥. Text columns 13-30, two tile rows a line, blank tile `$2080`.
 
