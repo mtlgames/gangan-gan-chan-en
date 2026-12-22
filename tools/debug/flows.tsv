@@ -1,0 +1,20 @@
+# What the game shows between the scenes of scenes.tsv: played on, not warped past. tools/tour.py runs each on both ROMs.
+# name	warp scene ("-" = none, plain boot)	first shot	last shot	every	route: "FRAMES BUTTONS;..." ("-" = no buttons)
+boot	-	60	620	20	-
+password_entry	-	660	2300	40	500 -;6 start;120 -;6 down;60 -;6 start;300 -;6 up;30 -;6 right;30 -;6 up;30 -;6 up;30 -;6 right;30 -;6 down;30 -;6 left;60 -;6 start;300 -;6 start;200 -
+# blue, blue, blue, green = Hawaii. A slot starts yellow; Down gives blue, Up green.
+password_valid	-	1220	2300	20	500 -;6 start;120 -;6 down;60 -;6 start;330 -;6 down;24 -;6 right;24 -;6 down;24 -;6 right;24 -;6 down;24 -;6 right;24 -;6 up;40 -;6 start;500 -;6 start;400 -
+password_to_title	password_secret	560	1500	20	-
+new_game	-	620	2300	20	500 -;6 start;120 -;6 start;240 -;6 start;500 -;6 start;120 -;6 start;60 -;40 right;40 down;6 b;60 -;6 a;60 -
+two_players	-	620	2200	20	500 -;6 down;30 -;6 start;200 -;6 right;60 -;6 right;60 -;6 right;60 -;6 start;500 -;6 start;120 -;6 start;200 -
+option	-	620	1500	20	500 -;6 down;30 -;6 down;30 -;6 start;200 -;6 down;40 -;6 right;40 -;6 down;40 -;6 right;40 -;6 down;40 -;6 right;200 -
+how_to	howto	460	1900	24	-
+card_reminder	card_pw_1	460	1500	32	900 -;6 start;200 -;6 start;300 -
+card_second_loop	card2_pw_0	460	1500	32	900 -;6 start;200 -;6 start;300 -
+clear_next	clear_1	800	2200	24	-
+lose_retry	lose	800	2600	30	-
+endless_over	endless_over	800	2600	30	-
+bonus_end	bonus_1	500	4000	60	-
+bubble_to_card	bubble	460	2600	24	-
+finale_text	story_1	2700	4300	16	-
+finale_end	finale_end	2700	4600	24	-

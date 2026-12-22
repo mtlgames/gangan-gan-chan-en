@@ -36,6 +36,7 @@ class Style(NamedTuple):
     paper: int = 0      # colour under the text; the Japanese is painted over with it
     edge: int = -1      # colour of a 1 px outline
     shadow: int = -1    # colour of a drop shadow, 1 px right and down
+    heart: int = -1     # colour of a heart, where it isn't the ink's
 
 
 STYLES = {
@@ -43,6 +44,7 @@ STYLES = {
     "card_start": Style("6x13", 4, 13, edge=1),
     "password": Style("6x13", 4, 15, edge=1),
     "password_start": Style("6x13", 4, 14, edge=1),
+    "password_wrong": Style("6x13", 4, 15, edge=1, heart=14),
     "pause": Style("6x13B", 5, 3, edge=1),
     "step_1": Style("6x13", 6, 5, paper=1),         # each how-to step has its own colour: the game lights them in turn
     "step_2": Style("6x13", 6, 6, paper=1),
@@ -120,12 +122,12 @@ class Box(NamedTuple):
 
 def draw(pixels, lines, box, style, bpp=4, what="text"):
     """Put lines in the box, centred from top to bottom. Raises when a line is too wide or there are too many. The
-    outline may run off the picture, the letters may not. -> the ink pixels"""
+    outline may run off the picture, the letters may not. -> the pixels in the ink's colour"""
     face, (before, after) = font(style.font), margins(style)
     if len(lines) > capacity(box.h, box.pitch, style):
         raise ValueError(f"{what}: {len(lines)} lines, the box holds {capacity(box.h, box.pitch, style)}")
     top = box.y + max(0, (box.h - (len(lines) - 1) * box.pitch - face.height)) // 2
-    ink = set()
+    ink, hearts = set(), set()
     for n, text in enumerate(lines):
         dots, _ = line_ink(text, style.font)
         size = width(text, style)
@@ -133,13 +135,18 @@ def draw(pixels, lines, box, style, bpp=4, what="text"):
             raise ValueError(f"{what}: {text!r} is {size} px wide, the box {box.w}")
         left = box.x + before + ((box.w - size) // 2 if box.align == "center" else 0)
         ink |= {(left + x, top + n * box.pitch + y) for x, y in dots}
+        for i, char in enumerate(text):
+            if char == "♥" and style.heart >= 0:
+                one = line_ink(text[:i + 1], style.font)[0] - line_ink(text[:i], style.font)[0]
+                hearts |= {(left + x, top + n * box.pitch + y) for x, y in one}
     under = {}
     if style.shadow >= 0:
         under |= {(x + 1, y + 1): style.shadow for x, y in ink}
     if style.edge >= 0:
         under |= {(x + dx, y + dy): style.edge for x, y in ink for dx, dy in AROUND}
-    paint(pixels, under | dict.fromkeys(ink, style.ink), style.pal, style.paper, bpp, what, must=ink)
-    return ink
+    colours = dict.fromkeys(ink, style.ink) | dict.fromkeys(hearts, style.heart)
+    paint(pixels, under | colours, style.pal, style.paper, bpp, what, must=ink)
+    return ink - hearts
 
 
 def paint(pixels, dots, pal, paper, bpp, what, must=()):

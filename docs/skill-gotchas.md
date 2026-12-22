@@ -45,3 +45,15 @@
 - pipeline.md: `romdiff.py --writes` also accepts changes outside the allowed ranges when a write covers them, so run it
   twice: ranges without the log, then the log without ranges. Pointers that share a bank byte must be logged once, or
   they count as overlapping writes.
+- emulator-qa.md: run the tour on both ROMs and compare the shots by program first. Here 52 of 89 scenes were the same
+  pixel for pixel, and masks for the text boxes covered most others, so reviewers only had to look at what differs.
+- emulator-qa.md: `vqa.py` zooms small sheets but doesn't split large ones. Nine 256x239 frames beside their original came
+  back "unreadable at sheet scale" 38 times; two frames at 2x (about 1030x960 a pair) were read letter by letter.
+- emulator-qa.md: attract-mode demos replay buttons against a random stage. A patch that shifts unpacking by one frame can
+  turn a demo into YOU LOSE; shift the original by a few frames too before calling it a bug.
+- emulator-qa.md: plant defects in a few sheets (Japanese pasted back, a clipped word, a wrong tile) and send them with good
+  ones under the same brief: a cheap proof that a round of "0 issues" means something.
+- graphics.md: misc-fixed's full stop is a 3x3 plus. On a star field it reads as a star; use a 2x2 square.
+- emulator-qa.md: `qa_gate.py init --build` can't tell that a sheet was put together from an older build's frames. Stamp
+  each folder of frames with the ROM's hash and refuse to make sheets from others (`tools/tour.py` here).
+- emulator-qa.md: `qa_gate.py todo` prints CRLF on Windows: `for f in $(... todo)` in Git Bash needs `| tr -d '\r'`.

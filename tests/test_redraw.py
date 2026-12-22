@@ -70,6 +70,15 @@ def test_text_stays_in_its_box():
     assert ink and all(8 <= x < 56 and 8 <= y < 24 for x, y in ink)
 
 
+def test_a_heart_can_have_its_own_colour():
+    px = blank()
+    letters = lettering.draw(px, ["Hi♥"], Box(8, 8, 48, 16), STYLES["password_wrong"])
+    colour = {v: [(x, y) for y, row in enumerate(px) for x, w in enumerate(row) if w == v] for v in (0x4E, 0x4F)}
+    assert set(colour[0x4F]) == letters
+    assert len(colour[0x4E]) == len(lettering.font("6x13").glyphs["♥"].ink)
+    assert min(x for x, _ in colour[0x4E]) > max(x for x, _ in letters)
+
+
 @pytest.mark.parametrize("lines, message", [(["far too wide for this box"], "px wide"), (["a", "b"], "the box holds"),
                                             (["\u3042"], "has no")])
 def test_text_that_does_not_fit_is_an_error(lines, message):

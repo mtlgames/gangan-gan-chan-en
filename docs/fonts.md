@@ -6,7 +6,7 @@ per file; a font with no known licence doesn't go into a release. Which text use
 
 | File | Source (URL, version) | Licence | Redistributable in a patch | Used for | Changes made |
 |---|---|---|---|---|---|
-| `fonts/6x13.bdf` | X.org misc-fixed: https://www.cl.cam.ac.uk/~mgk25/ucs-fonts.html (2026-12-23) | public domain (stated in the file) | yes | cards, password help, how-to steps and buttons, story | cut to ASCII, é, …, →, ♥ |
+| `fonts/6x13.bdf` | X.org misc-fixed: https://www.cl.cam.ac.uk/~mgk25/ucs-fonts.html (2026-12-23) | public domain (stated in the file) | yes | cards, password help, how-to steps and buttons, story | cut to ASCII, é, …, →, ♥; the full stop is a 2x2 square, as the original's plus shape looks like the stars behind the ending |
 | `fonts/6x13B.bdf` | same | public domain | yes | pause list, speech bubble | same cut; ♥ added, M W m w redrawn wider |
 | `fonts/5x7.bdf` | same | public domain | yes | the secret password's line | same cut |
 | `fonts/gangan-narrow.bdf` | drawn for this translation (2026-12-23) | public domain (CC0) | yes | tagline | only the capitals the tagline needs, plus `1 [ ] .` for its marker |

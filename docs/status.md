@@ -2,7 +2,8 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 8. QA in the emulator (not started). Last build: `build/ganchan_en.sfc`, 2 MiB, all English in (2026-12-23).
+- **Phase:** 9. Release (not started). Last build: `build/ganchan_en.sfc`, 2 MiB, sha1 `8a35eb18...`, all QA passed
+  (2026-12-23).
 - **Done:**
   - Phase 0, setup (2026-12-23). Check: `tools/doctor_check.py`.
   - Phase 1, recon (2026-12-23): notes in `docs/re/` (start with `graphics.md`). Check: `tools/check.py`, which tests
@@ -33,12 +34,21 @@ Updated at the end of every session. Keep it to what the next session needs; his
     or doubled write, every part read back through the game's own pointers, the Japanese logo and all other cells and
     tiles unchanged. Check: `tools/insert_check.py` (`tools/check.py`, `tools/translate_check.py`, cold boot; 10 s).
     It doesn't look at the English on the screens: that is phase 8.
+  - Phase 8, QA in the emulator (2026-12-23): `tools/tour.py` shoots all 89 scenes and 17 played-out flows
+    (`tools/debug/flows.tsv`: password typed by hand, retry, ending) on the build and the original. Check:
+    `tools/qa_check.py`: cold boot; every English line fully visible; centred text in the middle; every scene equal to the
+    original pixel for pixel outside its text (but for the random stages: demos, Endless); a verdict `ok` from the review
+    agent on each of 342 sheets. The agent found all four defects planted as a test, with no false alarm. Fixed on the
+    way: speech bubble 4 px off centre, wrong-password line 2 px off and its heart no longer yellow, a full stop that
+    looked like a star. No save files and no variable text in this game, so no stress saves; `textcover.py` has no
+    strings to read. Not covered: play through whole stages by hand, that is phase 9's playtest.
 - **What recon changes for the plan:** the game has no text strings and no Japanese font. All Japanese is pre-drawn
   tiles, 16 redraw jobs, so there is no string viewer: `tools/debug/survey_scenes.tsv` maps each redraw job to the scenes
   that show it.
-- **Next:** phase 8. Tour every scene of the English build (`tools/debug/regen.py` takes `--rom` and `--out`), beside the
-  original's shots in `work/states/`; phase 6 only looked at the scenes with text, not at the stages. Text scenes need
-  zoomed crops, and the verdicts come from the review agent through the skill's `vqa.py` or `review_agent.py`.
+- **Next:** phase 9. `tools/release.py` from the skill's `assets/release.py` (its `BUILT` = `build/ganchan_en.sfc`; its QA
+  step = `tools/qa_check.py`), README with the base ROM's hashes, and the agent playtest of all four areas, a bonus stage,
+  2 Players and both endings (`--var GOD=1` for fights). If the build changes: AGENTS.md, line Tour. The original's shots
+  are in `work/qa/states_jp/` and `work/qa/flows_jp/`; they stay valid while warp.lua, scenes.tsv and flows.tsv do.
 - **Tight spots when a line changes:** the story sheet is full (213 of 213 tiles), the tagline too (144 px);
   `tools/redraw.py` and `build.py` say what doesn't fit.
 - **Emulator runs can queue** for minutes: the slots are shared with the other projects on this machine (10 at once).

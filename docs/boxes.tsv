@@ -19,7 +19,7 @@ pw-help.1	px	87	work/qa/boxes/pw-help.1.png	right of the d-pad (left, right)	pw-
 pw-help.2	px	86	work/qa/boxes/pw-help.2.png	right of the d-pad (up, down)	pw-help.2	password_help	password	48	32	86	16	16	left	password	-
 pw-help.3	px	120	work/qa/boxes/pw-help.3.png	yellow	pw-help.3	password_help	password	8	56	120	16	16	left	password_start	-
 pw-help.4	px	120	work/qa/boxes/pw-help.4.png	-	pw-help.4	password_help	password	8	72	120	16	16	left	password	-
-pw-wrong	px	120	work/qa/boxes/pw-wrong.png	replaces the help for two seconds	pw-wrong.1	password_wrong	password_wrong	8	32	120	32	16	center	password	-
+pw-wrong	px	116	work/qa/boxes/pw-wrong.png	replaces the help for two seconds	pw-wrong.1	password_wrong	password_wrong	12	32	116	32	16	center	password_wrong	-
 pause.1	px	144	work/qa/boxes/pause.1.png	after the arrow	pause.1	pause	pause	0	0	144	16	16	left	pause	-
 pause.2	px	144	work/qa/boxes/pause.2.png	after the arrow	pause.2	pause	pause	0	24	144	16	16	left	pause	-
 pause.3	px	144	work/qa/boxes/pause.3.png	after the arrow	pause.3	pause	pause	0	48	144	16	16	left	pause	-
@@ -33,7 +33,7 @@ howto.clear	px	100	work/qa/boxes/howto.clear.png	one colour per letter	howto.6	h
 howto.button1	px	68	work/qa/boxes/howto.button1.png	after the button picture; the small arrow goes	howto.7	howto_buttons	howto	17	0	68	16	16	left	button	-
 howto.button2	px	71	work/qa/boxes/howto.button2.png	after the button picture; the small arrow goes	howto.8	howto_buttons	howto	17	18	71	16	16	left	button	-
 howto.button3	px	71	work/qa/boxes/howto.button3.png	after the button picture; the small arrow goes	howto.9	howto_buttons	howto	17	35	71	16	16	left	button	-
-bubble	px	88	work/qa/boxes/bubble.png	both lines in one speech bubble	bubble.1,bubble.2	bubble	bubble	16	22	88	34	20	center	bubble	-
+bubble	px	80	work/qa/boxes/bubble.png	both lines in one speech bubble	bubble.1,bubble.2	bubble	bubble	16	22	80	34	20	center	bubble	-
 story.1	px	240	work/qa/boxes/story.1.png	one tile sheet for all 13 lines: about 107 cells wide together	story.1	story	story_1	8	0	240	16	16	center	story	64
 story.2	px	240	work/qa/boxes/story.2.png	one tile sheet for all 13 lines: about 107 cells wide together	story.2	story	story_2	8	16	240	16	16	center	story	64
 story.3	px	240	work/qa/boxes/story.3.png	one tile sheet for all 13 lines: about 107 cells wide together	story.3	story	story_2	8	32	240	16	16	center	story	64

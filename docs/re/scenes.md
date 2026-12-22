@@ -8,6 +8,12 @@ a proof shot in `work/states/`), except where marked guess.
 - One scene, with frames: `python -X utf8 tools/debug/explore.py SCENE[:FRAMES[:EVERY]] ...` -> `work/qa/explore/SCENE/`.
 - States and proof shots: `python -X utf8 tools/debug/regen.py [SCENE ...]` -> `work/states/`. No name = all of them.
 - `--var GOD=1` (explore, emu.py): no damage, lives and clock stay up.
+- What the game shows between scenes (menus worked by hand, a password typed in, retry, the fades of the ending):
+  `tools/debug/flows.tsv`, run on both ROMs by `tools/tour.py flows`.
+- **Demos, how-to and Endless aren't repeatable across builds:** the art unpacks a frame sooner or later, which moves the
+  random numbers. A demo replays buttons against that, so it can end in YOU LOSE. The original does too: with
+  `--var DEMO_CUT=n` (the frame its how-to is cut short; it matters from about 115) it lost at 141 and 143, not at 140,
+  142, 144, 145, 160, 200. All other scenes are the same pixel for pixel outside the redrawn text.
 - `tools/debug/survey_scenes.tsv` says which scene shows each Japanese row of `graphics.md`.
 - There is no string viewer: the game has no strings (`text.md`). That map takes its place.
 - No saves or SRAM, so no save editor. A password only picks a story step and loop, which the warp writes directly.

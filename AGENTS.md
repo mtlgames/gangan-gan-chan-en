@@ -13,6 +13,7 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder. Read its
 - Letter:   `python -X utf8 tools/redraw.py` draws the English of `script/lines.tsv` into `gfx/*.png`; text widths: `tools/lettering.py STYLE TEXT`
 - Text:     edit `en` with `python -X utf8 tools/batches.py fix FILE` (rows `id<TAB>English`), then Letter, Build, `python -X utf8 tools/review.py batch story` (two reviews, 1 min) and `python -X utf8 tools/translate_check.py`
 - Boxes:    `python -X utf8 tools/box_check.py` after a change to `docs/boxes.tsv`, `fonts/`, `tools/redraw.py` or `tools/lettering.py` (marker and stress ROMs, every box seen in the game; about 70 s)
+- Tour:     after any change to the build, at the same time `python -X utf8 tools/tour.py scenes en` and `... flows en` (4 minutes on busy slots), then `tools/tour.py sheets`, `tools/tour.py review` (review agent, only new or changed sheets) and `python -X utf8 tools/qa_check.py` (phase-8 check, seconds)
 - Smoke:    `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/ganchan_en.sfc --out work/qa/smoke --route tools/routes/boot.txt --smoke`
 - Doctor:   `python -X utf8 tools/doctor_check.py` (phase-0 check: repo wiring, guard, build + smoke)
 - Scenes:   `python -X utf8 tools/debug/regen.py [SCENE ...]` -> state and proof shot in `work/states/` (list: `tools/debug/scenes.tsv`; all 89 take about 4 minutes, so run in the background). Frames of one scene: `tools/debug/explore.py SCENE:FRAMES:EVERY`. Never ask the user to play to a scene.

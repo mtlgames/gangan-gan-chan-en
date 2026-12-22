@@ -14,3 +14,5 @@ One line per finding: `- [x] id - what was done`, or `waived: reason`. The gate 
 - [x] secret.1 - waived: "mystery" for "secret"; the tiny font's m reads as an n there ("nystery")
 - [x] area.4 - waived: "and go!" for "to begin!"; it pairs with "to choose" two lines up
 - [x] pw-wrong.1 - fixed: no space before the heart, as in the pause list
+- [x] pw-wrong.1 - fixed (phase 8): the heart is yellow again, and the line 2 px further right, in the middle like the Japanese
+- [x] bubble.1-2 - fixed (phase 8): 4 px to the left, in the middle of the bubble

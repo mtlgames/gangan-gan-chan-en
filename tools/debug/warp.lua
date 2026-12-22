@@ -170,8 +170,9 @@ if S then
   end)
   if S.demo then
     -- The how-to runs first ($0134 = 19): cut its clock short, then pick the demo with the game's own counter.
+    -- DEMO_CUT moves that frame: a demo replays buttons against a random stage, so it can end another way.
     L.on_frame(function()
-      if now == "stage" and peek(0x7E0134) == 0x19 and age() > 60 then poke16(0x7E018F, 1) end
+      if now == "stage" and peek(0x7E0134) == 0x19 and age() > (DEMO_CUT or 60) then poke16(0x7E018F, 1) end
     end)
     L.on_exec(0x8095C2, 0x8095C2, function() poke(0x7E17A6, S.demo) end)
   end
