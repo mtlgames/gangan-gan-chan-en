@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release, done: `release/Gangan_Gan-chan_EN_v1.0.zip` is built and verified, not published (2026-12-23).
+- **Phase:** 9. Release, done: v1.0 published on GitHub (2026-12-24, D13), after a human QA session with no reports.
   Last build: `build/ganchan_en.sfc`, 2 MiB, CRC32 and SHA-1 in the zip's README, sha1 `55667364...`.
 - **Done:**
   - Phase 0, setup (2026-12-23). Check: `tools/doctor_check.py`.
@@ -50,9 +50,11 @@ Updated at the end of every session. Keep it to what the next session needs; his
 - **What recon changes for the plan:** the game has no text strings and no Japanese font. All Japanese is pre-drawn
   tiles, 16 redraw jobs, so there is no string viewer: `tools/debug/survey_scenes.tsv` maps each redraw job to the scenes
   that show it.
-- **Next:** publishing v1.0 is the owner's call. If the build changes: AGENTS.md, line Tour, then play what changed and add
-  a round to `docs/bugs.md`, then `tools/release.py` with a new version. The original's shots are in
-  `work/qa/states_jp/` and `work/qa/flows_jp/`; they stay valid while warp.lua, scenes.tsv and flows.tsv do.
+- **Next:** player reports (`gh issue list --label bug`). `tools/clean.py` removed the emulator, `build/` and the shots in
+  `work/`: fetch the tools again with AGENTS.md, line Setup. If the build changes: AGENTS.md, line Tour, then play what changed and add
+  a round to `docs/bugs.md`, then `tools/release.py` with a new version. The original's shots
+  (`work/qa/states_jp/`, `work/qa/flows_jp/`) went with the cleanup: shoot them again first, `tools/tour.py scenes jp` and
+  `... flows jp`.
 - **Tight spots when a line changes:** the story sheet is full (213 of 213 tiles), the tagline too (144 px);
   `tools/redraw.py` and `build.py` say what doesn't fit.
 - **Emulator runs can queue** for minutes: the slots are shared with the other projects on this machine (10 at once).
